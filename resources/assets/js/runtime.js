@@ -1,5 +1,24 @@
 (function () {
     document.addEventListener('click', function (e) {
+        const navToggle = e.target.closest('.vb-nav-toggle');
+        if (navToggle) {
+            const nav = navToggle.closest('.vb-nav-menu');
+            const panel = nav ? nav.querySelector('.vb-nav-links') : null;
+            const section = navToggle.closest('.vb-section');
+            if (panel) {
+                const opening = !panel.classList.contains('is-open');
+                panel.classList.toggle('is-open', opening);
+                navToggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
+                if (nav) nav.classList.toggle('is-open', opening);
+                if (section) section.classList.toggle('vb-nav-section-open', opening);
+                const ico = navToggle.querySelector('i');
+                if (ico) {
+                    ico.className = opening ? 'fa fa-times' : 'fa fa-bars';
+                }
+            }
+            return;
+        }
+
         const btn = e.target.closest('[data-vb-copy]');
         if (!btn) return;
         const code = btn.getAttribute('data-vb-copy') || '';

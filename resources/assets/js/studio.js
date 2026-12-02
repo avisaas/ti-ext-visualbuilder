@@ -906,30 +906,63 @@
         return copy;
     }
 
-    function renderTemplatesModal(activeCat) {
+    let currentTplCat = 'all';
+
+    function renderTemplatesModal(activeCat, searchTerm) {
+        currentTplCat = activeCat || 'all';
         const bar = document.getElementById('vbTemplatesFilterBar');
         const grid = document.getElementById('vbTemplatesGrid');
+        const searchEl = document.getElementById('vbTemplatesSearch');
+        const countEl = document.getElementById('vbTemplatesCount');
+        const query = (searchTerm !== undefined ? searchTerm : (searchEl ? searchEl.value : '')).trim().toLowerCase();
+
+        const allTpls = boot.templates || [];
+        const catCounts = { all: allTpls.length };
+        allTpls.forEach((tpl) => {
+            catCounts[tpl.category] = (catCounts[tpl.category] || 0) + 1;
+        });
+
         bar.innerHTML = '';
         (boot.templateCategories || []).forEach((cat) => {
             const p = document.createElement('button');
             p.type = 'button';
-            p.className = 'vb-tpl-pill' + (activeCat === cat.id ? ' is-active' : '');
-            p.textContent = cat.label;
+            p.className = 'vb-tpl-pill' + (currentTplCat === cat.id ? ' is-active' : '');
+            const cnt = catCounts[cat.id] || 0;
+            p.textContent = `${cat.label} (${cnt})`;
             p.addEventListener('click', () => renderTemplatesModal(cat.id));
             bar.appendChild(p);
         });
 
+        const list = allTpls.filter((tpl) => {
+            const matchesCat = currentTplCat === 'all' || tpl.category === currentTplCat;
+            if (!matchesCat) return false;
+            if (!query) return true;
+            const hay = `${tpl.name || ''} ${tpl.badge || ''} ${tpl.description || ''} ${tpl.id || ''}`.toLowerCase();
+            return hay.includes(query);
+        });
+
+        if (countEl) {
+            countEl.textContent = `${list.length} / ${allTpls.length}`;
+        }
+
         grid.innerHTML = '';
-        const list = (boot.templates || []).filter((t) => activeCat === 'all' || t.category === activeCat);
+        if (!list.length) {
+            grid.innerHTML = `<div class="vb-tpl-empty">${escHtml(t('tpl_no_results', 'No templates match your search.'))}</div>`;
+            return;
+        }
+
         list.forEach((tpl) => {
+            const secCount = (tpl.payload && Array.isArray(tpl.payload.sections)) ? tpl.payload.sections.length : 0;
             const card = document.createElement('div');
             card.className = 'vb-tpl-card';
             card.innerHTML = `
+                <div class="vb-tpl-swatch" style="background:${escHtml(tpl.accent || '#6c3bf5')}"></div>
                 <div class="vb-tpl-head">
-                    <h4>${tpl.name}</h4>
-                    <span class="vb-tpl-badge" style="background:${tpl.accent || '#6c3bf5'}">${tpl.badge || tpl.category}</span>
+                    <h4>${escHtml(tpl.name)}</h4>
+                    <span class="vb-tpl-badge" style="background:${escHtml(tpl.accent || '#6c3bf5')}">${escHtml(tpl.badge || tpl.category)}</span>
                 </div>
-                <p>${tpl.description}</p>
+                <div class="vb-tpl-meta"><i class="fa fa-layer-group"></i><span>${secCount} ${escHtml(t('tpl_sections_label', 'sections'))}</span></div>
+                <p>${escHtml(tpl.description)}</p>
                 <div class="vb-tpl-btns">
                     <button type="button" class="vb-btn-primary" data-mode="replace">${escHtml(t('tpl_use', 'Use Template'))}</button>
                     <button type="button" class="vb-btn-secondary" data-mode="append" title="${escHtml(t('tpl_append_title', 'Append these sections to the bottom of the page'))}">${escHtml(t('tpl_append', '+ Append'))}</button>
@@ -953,8 +986,14 @@
         });
     }
 
+    const vbTplSearch = document.getElementById('vbTemplatesSearch');
+    if (vbTplSearch) {
+        vbTplSearch.addEventListener('input', () => renderTemplatesModal(currentTplCat, vbTplSearch.value));
+    }
+
     document.getElementById('vbTemplatesBtn').addEventListener('click', () => {
-        renderTemplatesModal(defaultTemplateFilter());
+        if (vbTplSearch) vbTplSearch.value = '';
+        renderTemplatesModal(defaultTemplateFilter(), '');
         document.getElementById('vbTemplatesModal').classList.add('is-open');
     });
 

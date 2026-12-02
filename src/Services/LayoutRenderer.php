@@ -136,6 +136,7 @@ class LayoutRenderer
     public function renderSection(array $section, bool $editableCanvas = false): string
     {
         $id = HtmlSanitizer::sanitizeId((string) ($section['id'] ?? 'sec_'.uniqid()));
+        $layout = HtmlSanitizer::sanitizeId((string) ($section['layout'] ?? 'cols-1')) ?: 'cols-1';
         $adv = $section['advanced'] ?? [];
         $cssId = HtmlSanitizer::sanitizeId((string) ($adv['css_id'] ?? ''));
         $extraClass = HtmlSanitizer::sanitizeClassList((string) ($adv['css_class'] ?? ''));
@@ -147,7 +148,7 @@ class LayoutRenderer
             }
         }
 
-        return '<section id="vb-el-'.e($id).'" class="vb-section '.$extraClass.'" data-vb-id="'.e($id).'" data-vb-type="section">'
+        return '<section id="vb-el-'.e($id).'" class="vb-section vb-layout-'.e($layout).' '.$extraClass.'" data-vb-id="'.e($id).'" data-vb-type="section" data-vb-layout="'.e($layout).'">'
             .($cssId ? '<span id="'.e($cssId).'"></span>' : '')
             .'<div class="vb-section-inner">'
             .$columnsHtml
@@ -761,7 +762,15 @@ class LayoutRenderer
             $items .= '<a href="'.e($this->resolveHref($url)).'" class="vb-nav-link" style="color:'.e($lc).'">'.e($label).'</a>';
         }
 
-        return '<nav class="vb-nav-menu vb-nav-'.$orient.'" style="gap:'.$gap.'px;font-size:'.$fs.'px;font-weight:'.$fw.'">'.$items.'</nav>';
+        $linksPanelId = 'vb-nav-links-'.e($id);
+        $toggleBtn = $orient === 'horizontal'
+            ? '<button type="button" class="vb-nav-toggle" aria-expanded="false" aria-controls="'.$linksPanelId.'" aria-label="Menu" style="color:'.e($lc).'"><i class="fa fa-bars" aria-hidden="true"></i></button>'
+            : '';
+        $linksWrap = $orient === 'horizontal'
+            ? '<div class="vb-nav-links" id="'.$linksPanelId.'">'.$items.'</div>'
+            : $items;
+
+        return '<nav class="vb-nav-menu vb-nav-'.$orient.'" style="gap:'.$gap.'px;font-size:'.$fs.'px;font-weight:'.$fw.'">'.$toggleBtn.$linksWrap.'</nav>';
     }
 
     private function renderSocialLinks(array $c, array $s): string
