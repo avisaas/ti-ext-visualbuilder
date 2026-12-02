@@ -265,7 +265,8 @@ class LayoutRenderer
     private function renderHeading(array $c, array $s): string
     {
         $allowedTags = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
-        $tag = in_array(strtolower((string) ($c['tag'] ?? 'h2')), $allowedTags, true) ? strtolower((string) $c['tag']) : 'h2';
+        $rawTag = strtolower((string) ($c['tag'] ?? 'h2'));
+        $tag = in_array($rawTag, $allowedTags, true) ? $rawTag : 'h2';
         $text = nl2br(e((string) ($c['text'] ?? LangHelper::t('defaults.heading_title'))));
         $kicker = trim((string) ($c['kicker'] ?? ''));
         $kickerColor = HtmlSanitizer::sanitizeCssValue((string) ($s['kicker_color'] ?? '')) ?: 'var(--vb-primary, #ff4900)';
@@ -354,7 +355,8 @@ class LayoutRenderer
 
     private function renderDivider(array $s): string
     {
-        $ls = in_array($s['line_style'] ?? 'solid', ['solid', 'dashed', 'dotted'], true) ? $s['line_style'] : 'solid';
+        $rawLs = (string) ($s['line_style'] ?? 'solid');
+        $ls = in_array($rawLs, ['solid', 'dashed', 'dotted'], true) ? $rawLs : 'solid';
         $th = max(1, min(16, (int) ($s['thickness'] ?? 1)));
         $w = HtmlSanitizer::sanitizeCssValue((string) ($s['width'] ?? '100%')) ?: '100%';
         $col = HtmlSanitizer::sanitizeCssValue((string) ($s['color'] ?? '#e2e8f0')) ?: '#e2e8f0';
@@ -367,7 +369,8 @@ class LayoutRenderer
     private function renderVideo(array $c, array $s): string
     {
         $url = trim((string) ($c['url'] ?? ''));
-        $ratio = in_array($s['aspect_ratio'] ?? '16/9', ['16/9', '4/3', '1/1', '9/16'], true) ? $s['aspect_ratio'] : '16/9';
+        $rawRatio = (string) ($s['aspect_ratio'] ?? '16/9');
+        $ratio = in_array($rawRatio, ['16/9', '4/3', '1/1', '9/16'], true) ? $rawRatio : '16/9';
         $r = max(0, (int) ($s['border_radius'] ?? 12));
         $autoplay = !empty($c['autoplay']) ? 1 : 0;
         $muted = !empty($c['muted']) ? 1 : 0;
@@ -456,8 +459,9 @@ class LayoutRenderer
 
     private function renderThreeHero(array $c, array $s, string $id): string
     {
-        $preset = in_array($c['preset'] ?? 'gold_embers', ['gold_embers', 'silk_waves', 'aurora_mesh'], true)
-            ? (string) $c['preset']
+        $rawPreset = (string) ($c['preset'] ?? 'gold_embers');
+        $preset = in_array($rawPreset, ['gold_embers', 'silk_waves', 'aurora_mesh'], true)
+            ? $rawPreset
             : 'gold_embers';
 
         $bg = HtmlSanitizer::sanitizeCssValue((string) ($s['bg_color'] ?? '#100b09')) ?: '#100b09';
@@ -517,7 +521,8 @@ class LayoutRenderer
 
     private function renderParallaxShowcase(array $c, array $s): string
     {
-        $layout = in_array($c['layout'] ?? 'left', ['left', 'right', 'depth'], true) ? (string) $c['layout'] : 'left';
+        $rawLayout = (string) ($c['layout'] ?? 'left');
+        $layout = in_array($rawLayout, ['left', 'right', 'depth'], true) ? $rawLayout : 'left';
         $bg = HtmlSanitizer::sanitizeCssValue((string) ($s['bg_color'] ?? '#190d0e')) ?: '#190d0e';
         $tc = HtmlSanitizer::sanitizeCssValue((string) ($s['text_color'] ?? '#fcf2e4')) ?: '#fcf2e4';
         $ac = HtmlSanitizer::sanitizeCssValue((string) ($s['accent_color'] ?? '#e6c387')) ?: '#e6c387';

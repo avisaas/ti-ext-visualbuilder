@@ -167,4 +167,39 @@ class TemplateFactory
 
         return '<div class="vb-progress-steps">'.$out.'</div>';
     }
+
+    public static function navShellHtml(
+        string $variant,
+        bool $isIt,
+        string $brand = 'ATELIER',
+        string $statusText = ''
+    ): string {
+        $status = $statusText !== '' ? $statusText : ($isIt ? 'Aperto Stasera' : 'Open Tonight');
+        $mHome = 'Home';
+        $mMenu = $isIt ? 'Il Menu' : 'The Menu';
+        $mStory = $isIt ? 'La Storia' : 'Our Story';
+        $mContact = $isIt ? 'Contatti' : 'Contact';
+        $mAcc = 'Account';
+        $mCart = $isIt ? 'Carrello' : 'Cart';
+        $mCta = $isIt ? 'Prenota un Tavolo' : 'Reserve a Table';
+
+        return '<div class="vb-nav-shell vb-nav-shell--'.e($variant).'">'
+            .'<div class="vb-nav-s-left">'
+            .'<a href="/" class="vb-nav-s-logo">'.e($brand).'<span>.</span></a>'
+            .'<span class="vb-nav-s-status"><span class="vb-nav-s-dot"></span>'.e($status).'</span>'
+            .'</div>'
+            .'<div class="vb-nav-s-center">'
+            .'<a href="/" class="vb-nav-s-link is-active">'.e($mHome).'</a>'
+            .'<a href="/default/menus" class="vb-nav-s-link">'.e($mMenu).'</a>'
+            .'<a href="/about-us" class="vb-nav-s-link">'.e($mStory).'</a>'
+            .'<a href="/contact" class="vb-nav-s-link">'.e($mContact).'</a>'
+            .'</div>'
+            .'<div class="vb-nav-s-right">'
+            .'<a href="/account" class="vb-nav-s-util">'.e($mAcc).'</a>'
+            .'<span class="vb-nav-s-sep">/</span>'
+            .'<a href="/cart" class="vb-nav-s-util">'.e($mCart).' <span class="vb-nav-s-badge">0</span></a>'
+            .'<a href="/default/reservation" class="vb-nav-s-cta">'.e($mCta).'</a>'
+            .'</div>'
+            .'</div>';
+    }
 }

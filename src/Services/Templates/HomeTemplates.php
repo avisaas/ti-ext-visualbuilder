@@ -216,8 +216,8 @@ class HomeTemplates
                 ],
             ]),
 
-            // 6. DELIVEROO MINT EDITORIAL
-            array_merge(TF::meta('home_deliveroo_mint', 'home', '#00ccbc'), [
+            // 6. BOTANICAL LIMESTONE EDITORIAL (Vega)
+            array_merge(TF::meta('home_deliveroo_mint', 'home', '#264234'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
@@ -225,42 +225,42 @@ class HomeTemplates
                             TF::col('col_dlv_h', 100, [
                                 TF::widget('w_dlv_hero', 'hero', [
                                     'layout' => 'split',
-                                    'badge' => $isIt ? '⚡ Consegna in 20–30 min • Senza Commissioni Extra' : '⚡ 20–30 Min Delivery • Direct Kitchen Prices',
+                                    'badge' => $isIt ? 'Consegna in 20–30 min • Prezzi Diretti' : '20–30 Min Delivery • Direct Kitchen Prices',
                                     'title' => $isIt ? 'I tuoi piatti preferiti, consegnati in pochi minuti.' : 'Restaurant dishes you love, delivered in minutes.',
                                     'subtitle' => $isIt ? 'Ordina direttamente dalla nostra cucina con tracciamento live e zero sovrapprezzi delle app terze.' : 'Order direct from our kitchen with live status updates and zero third-party markups.',
                                     'primary_text' => $isIt ? 'Sfoglia il Menu' : 'Order Now',
                                     'primary_url' => '/local/menus',
                                     'secondary_text' => $isIt ? 'Ritiro in Sede' : 'Pickup Order',
                                     'secondary_url' => '/local/menus',
-                                ], ['bg_color' => '#00ccbc', 'text_color' => '#142322', 'accent_color' => '#ffffff', 'border_radius' => '24', 'min_height' => '410']),
+                                ], ['bg_color' => '#264234', 'text_color' => '#f4f2ec', 'accent_color' => '#dce2db', 'border_radius' => '20', 'min_height' => '410']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#f4fbfa'], ['padding' => TF::pad('28', '16', '16', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#f4f2ec'], ['padding' => TF::pad('28', '16', '16', '16')]),
                         TF::section('sec_dlv_srch', 'center-focus', [
                             TF::col('col_dlv_sl', 20, []),
                             TF::col('col_dlv_sc', 60, [
-                                TF::widget('w_dlv_search', 'ti_local_search', ['wrapper_title' => $isIt ? 'Inserisci il tuo indirizzo per iniziare' : 'Enter your postcode to start ordering'], ['theme_preset' => 'mint_fresh', 'bg_color' => '#ffffff']),
+                                TF::widget('w_dlv_search', 'ti_local_search', ['wrapper_title' => $isIt ? 'Inserisci il tuo indirizzo per iniziare' : 'Enter your postcode to start ordering'], ['theme_preset' => 'botanical_sage', 'bg_color' => '#ffffff']),
                             ]),
                             TF::col('col_dlv_sr', 20, []),
-                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#f4fbfa'], ['padding' => TF::pad('12', '16', '28', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#f4f2ec'], ['padding' => TF::pad('12', '16', '28', '16')]),
                         TF::section('sec_dlv_pills', 'cols-1', [
                             TF::col('col_dlv_p', 100, [
-                                TF::widget('w_dlv_pills', 'html', ['html' => TF::cuisineStripHtml($cuisines, false, '#cbd5e1')]),
+                                TF::widget('w_dlv_pills', 'html', ['html' => TF::cuisineStripHtml($cuisines, false, '#dce2db')]),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '12px'], [], ['padding' => TF::pad('18', '16', '14', '16')]),
                         TF::section('sec_dlv_dishes', 'cols-3', [
-                            TF::col('col_dlv_d1', 33.333, [TF::widget('w_dlv_dc1', 'dish_card', ['badge' => $isIt ? 'Top Scelta' : 'Most Ordered', 'title' => $isIt ? 'Crispy Truffle Burger' : 'Crispy Truffle Smash', 'price' => $isIt ? '€ 14,50' : '$15.90', 'description' => $isIt ? 'Doppio smash patty, cheddar fuso, crema tartufata e brioche tostata.' : 'Double seared patty, aged cheddar, truffle glaze on toasted brioche.'], ['badge_color' => '#00a396', 'border_radius' => '18'], ['css_class' => 'vb-tilt-card vb-reveal'])]),
-                            TF::col('col_dlv_d2', 33.333, [TF::widget('w_dlv_dc2', 'dish_card', ['badge' => '-20% Box', 'title' => $isIt ? 'Sushi Omakase 24pz' : 'Chef Sushi Box 24pc', 'price' => $isIt ? '€ 26,00' : '$27.90', 'description' => $isIt ? 'Selezione mista nigiri, uramaki salmone flambé e hosomaki freschi.' : 'Assorted salmon sashimi, seared spicy rolls, and crunchy maki.'], ['badge_color' => '#0f172a', 'border_radius' => '18'], ['css_class' => 'vb-tilt-card vb-reveal'])]),
-                            TF::col('col_dlv_d3', 33.333, [TF::widget('w_dlv_dc3', 'dish_card', ['badge' => $isIt ? 'Espresso' : 'Hot Fresh', 'title' => $isIt ? 'Bowl Salmone & Avocado' : 'Salmon Teriyaki Bowl', 'price' => $isIt ? '€ 13,90' : '$14.50', 'description' => $isIt ? 'Riso basmati tiepido, avocado, edamame, sesamo tostato e salsa yuzu.' : 'Warm sushi rice, glazed salmon, fresh avocado, edamame, and yuzu drizzle.'], ['badge_color' => '#059669', 'border_radius' => '18'], ['css_class' => 'vb-tilt-card vb-reveal'])]),
+                            TF::col('col_dlv_d1', 33.333, [TF::widget('w_dlv_dc1', 'dish_card', ['badge' => $isIt ? 'Top Scelta' : 'Most Ordered', 'title' => $isIt ? 'Crispy Truffle Burger' : 'Crispy Truffle Smash', 'price' => $isIt ? '€ 14,50' : '$15.90', 'description' => $isIt ? 'Doppio smash patty, cheddar fuso, crema tartufata e brioche tostata.' : 'Double seared patty, aged cheddar, truffle glaze on toasted brioche.'], ['badge_color' => '#264234', 'border_color' => '#dce2db', 'border_radius' => '18'], ['css_class' => 'vb-tilt-card vb-reveal'])]),
+                            TF::col('col_dlv_d2', 33.333, [TF::widget('w_dlv_dc2', 'dish_card', ['badge' => '-20% Box', 'title' => $isIt ? 'Sushi Omakase 24pz' : 'Chef Sushi Box 24pc', 'price' => $isIt ? '€ 26,00' : '$27.90', 'description' => $isIt ? 'Selezione mista nigiri, uramaki salmone flambé e hosomaki freschi.' : 'Assorted salmon sashimi, seared spicy rolls, and crunchy maki.'], ['badge_color' => '#18181b', 'border_color' => '#dce2db', 'border_radius' => '18'], ['css_class' => 'vb-tilt-card vb-reveal'])]),
+                            TF::col('col_dlv_d3', 33.333, [TF::widget('w_dlv_dc3', 'dish_card', ['badge' => $isIt ? 'Espresso' : 'Hot Fresh', 'title' => $isIt ? 'Bowl Salmone & Avocado' : 'Salmon Teriyaki Bowl', 'price' => $isIt ? '€ 13,90' : '$14.50', 'description' => $isIt ? 'Riso basmati tiepido, avocado, edamame, sesamo tostato e salsa yuzu.' : 'Warm sushi rice, glazed salmon, fresh avocado, edamame, and yuzu drizzle.'], ['badge_color' => '#3d5a47', 'border_color' => '#dce2db', 'border_radius' => '18'], ['css_class' => 'vb-tilt-card vb-reveal'])]),
                         ], ['container' => 'boxed', 'gap' => '20px'], [], ['padding' => TF::pad('16', '16', '28', '16')]),
                         TF::section('sec_dlv_app', 'cols-1', [
                             TF::col('col_dlv_ap', 100, [
                                 TF::widget('w_dlv_app', 'html', ['html' => TF::appBannerHtml(
                                     $isIt ? 'Ordina ancora più veloce da smartphone' : 'Track every order straight to your door',
                                     $isIt ? 'Riordini in 1 tap, sconti dedicati e consegna tracciata minuto per minuto.' : '1-tap reordering, member-only drops, and direct live status tracking.',
-                                    '#2e3333',
-                                    '#ffffff',
-                                    '#00ccbc',
-                                    '#142322'
+                                    '#1b2b23',
+                                    '#f4f2ec',
+                                    '#dce2db',
+                                    '#1b2b23'
                                 )]),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('16', '16', '48', '16')]),
@@ -268,8 +268,8 @@ class HomeTemplates
                 ],
             ]),
 
-            // 7. GLOVO SUNSHINE MULTI-VERTICAL
-            array_merge(TF::meta('home_glovo_sunshine', 'home', '#ffc244'), [
+            // 7. SMOKED ESPRESSO & COPPER EDITORIAL (Helios)
+            array_merge(TF::meta('home_glovo_sunshine', 'home', '#d19a66'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
@@ -277,31 +277,31 @@ class HomeTemplates
                             TF::col('col_glv_mq', 100, [
                                 TF::widget('w_glv_mq', 'marquee_bar', [
                                     'items' => $isIt
-                                        ? "Consegna Express in 25 Min\nZero Commissioni Nascoste\nBurger, Pizza, Sushi & Dolci\nCodice: HELIOS15 -15%"
-                                        : "25-Min Express Dispatch\nZero Hidden App Fees\nBurgers, Pizza, Sushi & Sweets\nUse Code: HELIOS15 15% Off",
-                                    'separator' => '⚡',
-                                ], ['bg_color' => '#00a082', 'text_color' => '#ffffff', 'border_color' => '#00876e', 'speed' => '22', 'font_size' => '13']),
+                                        ? "Consegna Express in 25 Min\nZero Commissioni Nascoste\nCucina Espresso & Cantina\nCodice Ospiti: HELIOS15 -15%"
+                                        : "25-Min Express Dispatch\nZero Hidden App Fees\nChef's Kitchen & Cellar\nGuest Code: HELIOS15 15% Off",
+                                    'separator' => '•',
+                                ], ['bg_color' => '#1c1714', 'text_color' => '#d19a66', 'border_color' => '#2e251e', 'speed' => '24', 'font_size' => '12']),
                             ]),
                         ], ['container' => 'full', 'gap' => '0px'], [], ['padding' => TF::pad('0', '0', '0', '0')]),
                         TF::section('sec_glv_hero', 'cols-1', [
                             TF::col('col_glv_h', 100, [
                                 TF::widget('w_glv_hero', 'hero', [
                                     'layout' => 'split',
-                                    'badge' => $isIt ? '🌟 Tutto quello che ami, caldo a casa' : '🌟 Everything you crave, delivered fast',
-                                    'title' => $isIt ? 'Cibo caldo, box festa e dolci in meno di mezz\'ora!' : 'Hot dishes, party combos & desserts in under 30 mins!',
-                                    'subtitle' => $isIt ? 'Scegli consegna a domicilio oppure salta la fila con il ritiro veloce al banco.' : 'Pick doorstep courier delivery or breeze past the line with rapid pickup.',
+                                    'badge' => $isIt ? 'Casa Espresso • Consegna Diretta' : 'Espresso House • Direct Dispatch',
+                                    'title' => $isIt ? 'Piatti caldi, degustazioni e dolci in meno di mezz\'ora.' : 'Warm plates, tasting boxes & patisserie in under 30 mins.',
+                                    'subtitle' => $isIt ? 'Scegli consegna a domicilio oppure salta l\'attesa con il ritiro prioritario al banco.' : 'Pick doorstep courier delivery or glide past the queue with timed priority pickup.',
                                     'primary_text' => $isIt ? 'Ordina Subito' : 'Start Order',
                                     'primary_url' => '/local/menus',
-                                    'secondary_text' => $isIt ? 'Vedi Offerte' : 'View Deals',
+                                    'secondary_text' => $isIt ? 'Vedi Menu' : 'Browse Menu',
                                     'secondary_url' => '/local/menus',
-                                ], ['bg_color' => '#ffc244', 'text_color' => '#1d1d1f', 'accent_color' => '#00a082', 'border_radius' => '28', 'min_height' => '410']),
+                                ], ['bg_color' => '#14110f', 'text_color' => '#f5efe6', 'accent_color' => '#d19a66', 'border_radius' => '20', 'min_height' => '410']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '20px'], ['background_type' => 'color', 'background_color' => '#fff9eb'], ['padding' => TF::pad('28', '16', '20', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '20px'], ['background_type' => 'color', 'background_color' => '#f7f3ec'], ['padding' => TF::pad('28', '16', '20', '16')]),
                         TF::section('sec_glv_pills', 'cols-1', [
                             TF::col('col_glv_pl', 100, [
-                                TF::widget('w_glv_pills', 'html', ['html' => TF::cuisineStripHtml($cuisines, false, '#fde68a')]),
+                                TF::widget('w_glv_pills', 'html', ['html' => TF::cuisineStripHtml($cuisines, false, '#e5dccf')]),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '12px'], ['background_type' => 'color', 'background_color' => '#fff9eb'], ['padding' => TF::pad('8', '16', '28', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '12px'], ['background_type' => 'color', 'background_color' => '#f7f3ec'], ['padding' => TF::pad('8', '16', '28', '16')]),
                         TF::section('sec_glv_stats', 'cols-1', [
                             TF::col('col_glv_st', 100, [
                                 TF::widget('w_glv_stat', 'html', ['html' => TF::statStripHtml([
@@ -309,20 +309,20 @@ class HomeTemplates
                                     ['val' => '4.9 ★', 'label' => $isIt ? 'Media recensioni verificate' : 'Verified guest rating'],
                                     ['val' => '0 €', 'label' => $isIt ? 'Costi extra di servizio' : 'Extra marketplace fees'],
                                     ['val' => '100%', 'label' => $isIt ? 'Preparato al momento' : 'Freshly made to order'],
-                                ], '#ffffff', '#1d1d1f', '#00a082', '#fde68a')]),
+                                ], '#ffffff', '#14110f', '#b47b44', '#e5dccf')]),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('24', '16', '24', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#f7f3ec'], ['padding' => TF::pad('12', '16', '28', '16')]),
                         TF::section('sec_glv_ti', 'cols-1', [
                             TF::col('col_glv_tf', 100, [
-                                TF::widget('w_glv_tf', 'ti_featured_items', ['wrapper_title' => $isIt ? 'I Preferiti di Oggi' : 'Today\'s Top Cravings'], ['theme_preset' => 'sunshine_pop']),
+                                TF::widget('w_glv_tf', 'ti_featured_items', ['wrapper_title' => $isIt ? 'I Preferiti di Oggi' : 'Today\'s Top Selections'], ['theme_preset' => 'espresso']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('16', '16', '48', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#14110f', 'color' => '#f5efe6'], ['padding' => TF::pad('36', '16', '52', '16')]),
                     ],
                 ],
             ]),
 
-            // 8. JUST EAT ORANGE UTILITY
-            array_merge(TF::meta('home_justeat_orange', 'home', '#ff8000'), [
+            // 8. WARM STONE & TERRACOTTA UTILITY (Aldebaran)
+            array_merge(TF::meta('home_justeat_orange', 'home', '#b4532a'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
@@ -331,48 +331,48 @@ class HomeTemplates
                                 TF::widget('w_je_hero', 'hero', [
                                     'layout' => 'centered',
                                     'badge' => $isIt ? 'Ordine Ufficiale Diretto' : 'Official Direct Kitchen Order',
-                                    'title' => $isIt ? 'È ora di ordinare qualcosa di buono' : 'Did somebody say fresh local food?',
+                                    'title' => $isIt ? 'È ora di ordinare qualcosa di autentico' : 'Seasonal kitchen plates, delivered warm.',
                                     'subtitle' => $isIt ? 'Inserisci il tuo CAP o indirizzo qui sotto per verificare la copertura e i tempi stimati.' : 'Pop your postcode in below to see live delivery times and tonight\'s kitchen specials.',
                                     'primary_text' => $isIt ? 'Vai al Menu Completo' : 'Browse Full Menu',
                                     'primary_url' => '/local/menus',
                                     'secondary_text' => $isIt ? 'Prenota Tavolo' : 'Book a Table',
                                     'secondary_url' => '/reservation',
-                                ], ['bg_color' => '#ff8000', 'text_color' => '#ffffff', 'accent_color' => '#1e293b', 'border_radius' => '22', 'min_height' => '380']),
+                                ], ['bg_color' => '#b4532a', 'text_color' => '#ffffff', 'accent_color' => '#18181b', 'border_radius' => '18', 'min_height' => '380']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#fff7ed'], ['padding' => TF::pad('28', '16', '16', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#faf6f0'], ['padding' => TF::pad('28', '16', '16', '16')]),
                         TF::section('sec_je_srch', 'center-focus', [
                             TF::col('col_je_sl', 20, []),
                             TF::col('col_je_sc', 60, [
-                                TF::widget('w_je_search', 'ti_local_search', ['wrapper_title' => $isIt ? 'Trova la tua zona di consegna' : 'Find delivery to your street'], ['bg_color' => '#ffffff', 'border_color' => '#fed7aa', 'border_radius' => '16']),
+                                TF::widget('w_je_search', 'ti_local_search', ['wrapper_title' => $isIt ? 'Trova la tua zona di consegna' : 'Find delivery to your street'], ['theme_preset' => 'terracotta', 'bg_color' => '#ffffff']),
                             ]),
                             TF::col('col_je_sr', 20, []),
-                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#fff7ed'], ['padding' => TF::pad('8', '16', '32', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#faf6f0'], ['padding' => TF::pad('8', '16', '32', '16')]),
                         TF::section('sec_je_steps', 'cols-3', [
-                            TF::col('col_je_st1', 33.333, [TF::widget('w_je_s1', 'html', ['html' => TF::stepCardHtml('01', $isIt ? 'Scegli zona & modalità' : 'Set address & mode', $isIt ? 'Indica consegna a domicilio o ritiro in sede all\'orario che preferisci.' : 'Pick fast doorstep delivery or effortless timed pickup.', '#ffffff', '#0f172a', '#ffedd5', '#ea580c')])]),
-                            TF::col('col_je_st2', 33.333, [TF::widget('w_je_s2', 'html', ['html' => TF::stepCardHtml('02', $isIt ? 'Componi il tuo ordine' : 'Customize your meal', $isIt ? 'Aggiungi i tuoi piatti, salse e note per la cucina con prezzi diretti.' : 'Add mains, sides, sauces, and kitchen notes at menu prices.', '#ffffff', '#0f172a', '#ffedd5', '#ea580c')])]),
-                            TF::col('col_je_st3', 33.333, [TF::widget('w_je_s3', 'html', ['html' => TF::stepCardHtml('03', $isIt ? 'Paga e gusta caldo' : 'Pay & enjoy piping hot', $isIt ? 'Carta, Apple/Google Pay o contanti alla consegna in massima sicurezza.' : 'Checkout securely with card, Apple Pay, Google Pay, or cash.', '#ffffff', '#0f172a', '#ffedd5', '#ea580c')])]),
+                            TF::col('col_je_st1', 33.333, [TF::widget('w_je_s1', 'html', ['html' => TF::stepCardHtml('01', $isIt ? 'Scegli zona & modalità' : 'Set address & mode', $isIt ? 'Indica consegna a domicilio o ritiro in sede all\'orario che preferisci.' : 'Pick fast doorstep delivery or effortless timed pickup.', '#ffffff', '#18181b', '#f3ebe2', '#b4532a')])]),
+                            TF::col('col_je_st2', 33.333, [TF::widget('w_je_s2', 'html', ['html' => TF::stepCardHtml('02', $isIt ? 'Componi il tuo ordine' : 'Customize your meal', $isIt ? 'Aggiungi i tuoi piatti, salse e note per la cucina con prezzi diretti.' : 'Add mains, sides, sauces, and kitchen notes at menu prices.', '#ffffff', '#18181b', '#f3ebe2', '#b4532a')])]),
+                            TF::col('col_je_st3', 33.333, [TF::widget('w_je_s3', 'html', ['html' => TF::stepCardHtml('03', $isIt ? 'Paga e gusta caldo' : 'Pay & enjoy piping hot', $isIt ? 'Carta, Apple/Google Pay o contanti alla consegna in massima sicurezza.' : 'Checkout securely with card, Apple Pay, Google Pay, or cash.', '#ffffff', '#18181b', '#f3ebe2', '#b4532a')])]),
                         ], ['container' => 'boxed', 'gap' => '20px'], [], ['padding' => TF::pad('36', '16', '24', '16')]),
                         TF::section('sec_je_revs', 'cols-2', [
                             TF::col('col_je_r1', 50, [TF::widget('w_je_rv1', 'testimonial', ['quote' => $isIt ? 'Arrivato in 22 minuti ancora fumante! Sito super veloce anche da telefono.' : 'Arrived piping hot in 22 minutes! Ordering on mobile took 30 seconds.', 'author' => 'Giulia R.', 'role' => $isIt ? 'Ordine verificato' : 'Verified Order'])]),
                             TF::col('col_je_r2', 50, [TF::widget('w_je_rv2', 'testimonial', ['quote' => $isIt ? 'Prezzi più convenienti rispetto alle app di delivery e qualità sempre costante.' : 'Lower prices than marketplace apps and consistently fresh kitchen quality.', 'author' => 'Thomas K.', 'role' => $isIt ? 'Cliente abituale' : 'Repeat Diner'])]),
-                        ], ['container' => 'boxed', 'gap' => '20px'], ['background_type' => 'color', 'background_color' => '#f8fafc'], ['padding' => TF::pad('28', '16', '48', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '20px'], ['background_type' => 'color', 'background_color' => '#faf6f0'], ['padding' => TF::pad('28', '16', '48', '16')]),
                     ],
                 ],
             ]),
 
-            // 9. UBER EATS NOIR & EMERALD SPEED
-            array_merge(TF::meta('home_ubereats_noir', 'home', '#06c167'), [
+            // 9. MIDNIGHT ONYX ARCHITECTURAL SPEED (Rigel)
+            array_merge(TF::meta('home_ubereats_noir', 'home', '#18181b'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
                         TF::section('sec_ub_hero', 'cols-2', [
                             TF::col('col_ub_l', 55, [
-                                TF::widget('w_ub_h', 'heading', ['kicker' => 'DIRECT DELIVERY • EXPRESS', 'text' => $isIt ? 'Ordina subito.\nZero attese.\nGusto puro.' : 'Crave it now.\nSkip the line.\nDelivered fast.', 'tag' => 'h1'], ['color' => '#ffffff', 'kicker_color' => '#06c167', 'font_family' => 'Plus Jakarta Sans', 'font_size' => '50', 'font_size_tablet' => '38', 'font_size_mobile' => '32', 'font_weight' => '800', 'line_height' => '1.08']),
-                                TF::widget('w_ub_t', 'text', ['html' => '<p>'.e($isIt ? 'Inserisci il tuo indirizzo per consegna prioritaria dalla nostra cucina direttamente a te.' : 'Enter your street address for priority dispatch straight from kitchen to table.').'</p>'], ['color' => '#cbd5e1', 'font_family' => 'Plus Jakarta Sans', 'font_size' => '17']),
-                                TF::widget('w_ub_ls', 'ti_local_search', [], ['theme_preset' => 'noir', 'bg_color' => '#141416']),
+                                TF::widget('w_ub_h', 'heading', ['kicker' => 'DIRECT DELIVERY • EXPRESS', 'text' => $isIt ? 'Ordina subito.\nZero attese.\nGusto puro.' : 'Crave it now.\nSkip the line.\nDelivered fast.', 'tag' => 'h1'], ['color' => '#ffffff', 'kicker_color' => '#a1a1aa', 'font_family' => 'Plus Jakarta Sans', 'font_size' => '50', 'font_size_tablet' => '38', 'font_size_mobile' => '32', 'font_weight' => '800', 'line_height' => '1.08']),
+                                TF::widget('w_ub_t', 'text', ['html' => '<p>'.e($isIt ? 'Inserisci il tuo indirizzo per consegna prioritaria dalla nostra cucina direttamente a te.' : 'Enter your street address for priority dispatch straight from kitchen to table.').'</p>'], ['color' => '#a1a1aa', 'font_family' => 'Plus Jakarta Sans', 'font_size' => '17']),
+                                TF::widget('w_ub_ls', 'ti_local_search', [], ['theme_preset' => 'noir']),
                             ], ['vertical_align' => 'center']),
                             TF::col('col_ub_r', 45, [
-                                TF::widget('w_ub_dc', 'dish_card', ['badge' => '🔥 #1 Ordered', 'title' => $isIt ? 'Chef Noir Smash Box' : 'Noir Signature Combo', 'price' => $isIt ? '€ 21,90' : '$22.50', 'description' => $isIt ? 'Selezione gourmet calda pronta in cucina in 12 minuti.' : 'Gourmet kitchen favorite freshly prepared in 12 minutes.', 'button_text' => $isIt ? 'Ordina Ora' : 'Order Now'], ['bg_color' => '#141416', 'text_color' => '#ffffff', 'badge_color' => '#06c167', 'border_color' => '#27272a', 'border_radius' => '20'], ['css_class' => 'vb-tilt-card vb-reveal']),
+                                TF::widget('w_ub_dc', 'dish_card', ['badge' => '#1 Ordered', 'title' => $isIt ? 'Chef Noir Smash Box' : 'Noir Signature Combo', 'price' => $isIt ? '€ 21,90' : '$22.50', 'description' => $isIt ? 'Selezione gourmet calda pronta in cucina in 12 minuti.' : 'Gourmet kitchen favorite freshly prepared in 12 minutes.', 'button_text' => $isIt ? 'Ordina Ora' : 'Order Now'], ['bg_color' => '#141416', 'text_color' => '#ffffff', 'badge_color' => '#27272a', 'border_color' => 'rgba(255,255,255,0.12)', 'border_radius' => '18'], ['css_class' => 'vb-tilt-card vb-reveal']),
                             ], ['vertical_align' => 'center']),
                         ], ['container' => 'boxed', 'gap' => '32px', 'align_items' => 'center'], ['background_type' => 'color', 'background_color' => '#09090b', 'color' => '#ffffff'], ['padding' => TF::pad('48', '16', '48', '16')]),
                         TF::section('sec_ub_pills', 'cols-1', [
@@ -382,7 +382,7 @@ class HomeTemplates
                         ], ['container' => 'boxed', 'gap' => '12px'], [], ['padding' => TF::pad('24', '16', '12', '16')]),
                         TF::section('sec_ub_ti', 'cols-1', [
                             TF::col('col_ub_tf', 100, [
-                                TF::widget('w_ub_tf', 'ti_featured_items', ['wrapper_title' => $isIt ? 'Piatti Consigliati' : 'Handpicked for Tonight'], ['theme_preset' => 'modern_light', 'accent_color' => '#06c167']),
+                                TF::widget('w_ub_tf', 'ti_featured_items', ['wrapper_title' => $isIt ? 'Piatti Consigliati' : 'Handpicked for Tonight'], ['theme_preset' => 'modern_light']),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '20px'], [], ['padding' => TF::pad('16', '16', '32', '16')]),
                         TF::section('sec_ub_app', 'cols-1', [
@@ -392,7 +392,7 @@ class HomeTemplates
                                     $isIt ? 'Salva indirizzi multipli, riordina in un tocco e sblocca menu segreti.' : 'Save delivery spots, reorder favorites in one tap, and unlock secret menu drops.',
                                     '#09090b',
                                     '#ffffff',
-                                    '#06c167',
+                                    '#f4f4f5',
                                     '#09090b'
                                 )]),
                             ]),
@@ -401,55 +401,55 @@ class HomeTemplates
                 ],
             ]),
 
-            // 10. FOODPANDA MAGENTA VOUCHER CLUB
-            array_merge(TF::meta('home_foodpanda_magenta', 'home', '#d70f64'), [
+            // 10. VELVET BURGUNDY & CHAMPAGNE CLUB (Lyra)
+            array_merge(TF::meta('home_foodpanda_magenta', 'home', '#e5c19b'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
                         TF::section('sec_fp_top', 'cols-1', [
                             TF::col('col_fp_b', 100, [
                                 TF::widget('w_fp_pb', 'promo_banner', [
-                                    'title' => $isIt ? '💖 -20% di Benvenuto sul tuo ordine diretto!' : '💖 20% Off Your First Direct Order!',
-                                    'subtitle' => $isIt ? 'Copia il codice promo e applicalo subito nel carrello.' : 'Copy this voucher code and apply it straight at checkout.',
+                                    'title' => $isIt ? 'Privilegio di Benvenuto -20% sul primo ordine diretto' : 'Private Guest Offer: 20% Off Your First Direct Order',
+                                    'subtitle' => $isIt ? 'Copia il codice riservato e applicalo direttamente al checkout.' : 'Copy this guest invitation code and apply it straight at checkout.',
                                     'coupon_code' => 'LYRA20',
                                     'button_text' => $isIt ? 'Usa Ora' : 'Claim Deal',
                                     'button_url' => '/local/menus',
-                                ], ['bg_color' => '#d70f64', 'text_color' => '#ffffff', 'border_radius' => '18']),
+                                ], ['bg_color' => '#1d1015', 'text_color' => '#f8f1eb', 'accent_color' => '#e5c19b', 'border_color' => 'rgba(229,193,155,0.28)', 'border_radius' => '16']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#fdf2f8'], ['padding' => TF::pad('24', '16', '12', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#140b0e'], ['padding' => TF::pad('24', '16', '12', '16')]),
                         TF::section('sec_fp_hero', 'cols-1', [
                             TF::col('col_fp_h', 100, [
                                 TF::widget('w_fp_hero', 'hero', [
                                     'layout' => 'split',
-                                    'badge' => $isIt ? 'Voucher Esclusivi • Consegna Veloce' : 'Exclusive Vouchers • Hot Delivery',
-                                    'title' => $isIt ? 'Piatti freschi e super sconti ogni giorno!' : 'Fresh dishes & sweet deals delivered daily!',
-                                    'subtitle' => $isIt ? 'Menu completo, offerte 2x1, consegna gratuita sopra i €25 e programma fedeltà.' : 'Browse full menus, 2-for-1 bundles, free delivery thresholds, and VIP perks.',
+                                    'badge' => $isIt ? 'Inviti Riservati • Consegna Curata' : 'Private Dining Club • Curated Delivery',
+                                    'title' => $isIt ? 'Alta cucina d\'autore e vantaggi esclusivi a casa tua.' : 'Cellar classics & signature plates delivered with grace.',
+                                    'subtitle' => $isIt ? 'Menu completo, proposte degustazione per due e omaggi dedicati agli ospiti diretti.' : 'Explore seasonal tasting menus, curated pairings for two, and direct guest privileges.',
                                     'primary_text' => $isIt ? 'Scopri i Menu' : 'Browse Deals',
                                     'primary_url' => '/local/menus',
                                     'secondary_text' => $isIt ? 'Verifica CAP' : 'Check Address',
                                     'secondary_url' => '#fp-search',
-                                ], ['bg_color' => '#831843', 'text_color' => '#ffffff', 'accent_color' => '#f472b6', 'border_radius' => '22', 'min_height' => '380']),
+                                ], ['bg_color' => '#261219', 'text_color' => '#f8f1eb', 'accent_color' => '#e5c19b', 'border_radius' => '18', 'min_height' => '380']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '20px'], ['background_type' => 'color', 'background_color' => '#fdf2f8'], ['padding' => TF::pad('12', '16', '24', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '20px'], ['background_type' => 'color', 'background_color' => '#140b0e'], ['padding' => TF::pad('12', '16', '24', '16')]),
                         TF::section('sec_fp_srch', 'center-focus', [
                             TF::col('col_fp_sl', 20, []),
                             TF::col('col_fp_sc', 60, [
-                                TF::widget('w_fp_ls', 'ti_local_search', ['wrapper_title' => $isIt ? 'Dove vuoi ricevere l\'ordine?' : 'Where should we deliver?'], ['theme_preset' => 'crimson_deals', 'accent_color' => '#d70f64', 'bg_color' => '#ffffff']),
+                                TF::widget('w_fp_ls', 'ti_local_search', ['wrapper_title' => $isIt ? 'Dove vuoi ricevere l\'ordine?' : 'Where should we deliver?'], ['theme_preset' => 'burgundy']),
                             ]),
                             TF::col('col_fp_sr', 20, []),
-                        ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('28', '16', '20', '16'), 'css_id' => 'fp-search']),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#140b0e', 'color' => '#f8f1eb'], ['padding' => TF::pad('28', '16', '20', '16'), 'css_id' => 'fp-search']),
                         TF::section('sec_fp_deals', 'cols-4', [
-                            TF::col('col_fp_c1', 25, [TF::widget('w_fp_d1', 'dish_card', ['badge' => '-25%', 'title' => $isIt ? 'Double Burger Menu' : 'Double Smash Meal', 'price' => $isIt ? '€ 15,90' : '$16.90'], ['badge_color' => '#d70f64'], ['css_class' => 'vb-tilt-card'])]),
-                            TF::col('col_fp_c2', 25, [TF::widget('w_fp_d2', 'dish_card', ['badge' => '2x1', 'title' => $isIt ? 'Duo Pizza Classica' : '2-for-1 Artisan Pizza', 'price' => $isIt ? '€ 18,50' : '$19.50'], ['badge_color' => '#d70f64'], ['css_class' => 'vb-tilt-card'])]),
-                            TF::col('col_fp_c3', 25, [TF::widget('w_fp_d3', 'dish_card', ['badge' => 'HOT', 'title' => $isIt ? 'Crispy Ramen Bowl' : 'Spicy Miso Ramen', 'price' => $isIt ? '€ 13,50' : '$14.00'], ['badge_color' => '#db2777'], ['css_class' => 'vb-tilt-card'])]),
-                            TF::col('col_fp_c4', 25, [TF::widget('w_fp_d4', 'dish_card', ['badge' => 'SWEET', 'title' => $isIt ? 'Cheesecake Box x2' : 'Dessert Duo Box', 'price' => $isIt ? '€ 9,90' : '$10.50'], ['badge_color' => '#be185d'], ['css_class' => 'vb-tilt-card'])]),
-                        ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('12', '16', '48', '16')]),
+                            TF::col('col_fp_c1', 25, [TF::widget('w_fp_d1', 'dish_card', ['badge' => '-25%', 'title' => $isIt ? 'Double Burger Menu' : 'Double Smash Meal', 'price' => $isIt ? '€ 15,90' : '$16.90'], ['bg_color' => '#1d1015', 'text_color' => '#f8f1eb', 'badge_color' => '#e5c19b', 'border_color' => 'rgba(229,193,155,0.2)'], ['css_class' => 'vb-tilt-card'])]),
+                            TF::col('col_fp_c2', 25, [TF::widget('w_fp_d2', 'dish_card', ['badge' => '2x1', 'title' => $isIt ? 'Duo Pizza Classica' : '2-for-1 Artisan Pizza', 'price' => $isIt ? '€ 18,50' : '$19.50'], ['bg_color' => '#1d1015', 'text_color' => '#f8f1eb', 'badge_color' => '#e5c19b', 'border_color' => 'rgba(229,193,155,0.2)'], ['css_class' => 'vb-tilt-card'])]),
+                            TF::col('col_fp_c3', 25, [TF::widget('w_fp_d3', 'dish_card', ['badge' => 'CHEF', 'title' => $isIt ? 'Crispy Ramen Bowl' : 'Spicy Miso Ramen', 'price' => $isIt ? '€ 13,50' : '$14.00'], ['bg_color' => '#1d1015', 'text_color' => '#f8f1eb', 'badge_color' => '#e5c19b', 'border_color' => 'rgba(229,193,155,0.2)'], ['css_class' => 'vb-tilt-card'])]),
+                            TF::col('col_fp_c4', 25, [TF::widget('w_fp_d4', 'dish_card', ['badge' => 'SWEET', 'title' => $isIt ? 'Cheesecake Box x2' : 'Dessert Duo Box', 'price' => $isIt ? '€ 9,90' : '$10.50'], ['bg_color' => '#1d1015', 'text_color' => '#f8f1eb', 'badge_color' => '#e5c19b', 'border_color' => 'rgba(229,193,155,0.2)'], ['css_class' => 'vb-tilt-card'])]),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#140b0e', 'color' => '#f8f1eb'], ['padding' => TF::pad('12', '16', '48', '16')]),
                     ],
                 ],
             ]),
 
-            // 11. WOLT NORDIC ELECTRIC BLUE
-            array_merge(TF::meta('home_wolt_nordic', 'home', '#009de0'), [
+            // 11. ALABASTER SWISS EDITORIAL (Vela)
+            array_merge(TF::meta('home_wolt_nordic', 'home', '#18181b'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
@@ -457,16 +457,16 @@ class HomeTemplates
                             TF::col('col_wl_h', 100, [
                                 TF::widget('w_wl_hero', 'hero', [
                                     'layout' => 'split',
-                                    'badge' => $isIt ? 'Nordic Express • Precisione & Velocità' : 'Nordic Express • Precision Delivery',
+                                    'badge' => $isIt ? 'Precisione Svizzera • Consegna Diretta' : 'Editorial Precision • Direct Delivery',
                                     'title' => $isIt ? 'Scopri e ordina il meglio della nostra cucina.' : 'Discover and get great food effortlessly.',
-                                    'subtitle' => $isIt ? 'Interfaccia ultra pulita, tempi reali minuto per minuto e packaging curato in ogni dettaglio.' : 'Seamless browsing, hyper-accurate arrival times, and temperature-locked packaging.',
+                                    'subtitle' => $isIt ? 'Interfaccia essenziale, tempi reali minuto per minuto e packaging termico curato in ogni dettaglio.' : 'Clean editorial browsing, hyper-accurate arrival times, and temperature-locked packaging.',
                                     'primary_text' => $isIt ? 'Apri il Menu' : 'Open Menu',
                                     'primary_url' => '/local/menus',
                                     'secondary_text' => $isIt ? 'Vedi Sedi' : 'Our Venues',
                                     'secondary_url' => '/locations',
-                                ], ['bg_color' => '#009de0', 'text_color' => '#ffffff', 'accent_color' => '#101727', 'border_radius' => '24', 'min_height' => '400']),
+                                ], ['bg_color' => '#18181b', 'text_color' => '#f7f5f0', 'accent_color' => '#c9a646', 'border_radius' => '20', 'min_height' => '400']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '20px'], ['background_type' => 'color', 'background_color' => '#f0f9ff'], ['padding' => TF::pad('28', '16', '20', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '20px'], ['background_type' => 'color', 'background_color' => '#f7f5f0'], ['padding' => TF::pad('28', '16', '20', '16')]),
                         TF::section('sec_wl_kpi', 'cols-1', [
                             TF::col('col_wl_kp', 100, [
                                 TF::widget('w_wl_stat', 'html', ['html' => TF::statStripHtml([
@@ -474,9 +474,9 @@ class HomeTemplates
                                     ['val' => '98.7%', 'label' => $isIt ? 'Ordini puntuali' : 'On-time arrival'],
                                     ['val' => '5.0 / 5', 'label' => $isIt ? 'Qualità imballo caldo' : 'Packaging score'],
                                     ['val' => 'Direct', 'label' => $isIt ? 'Prezzo ufficiale store' : 'Official store price'],
-                                ], '#ffffff', '#0f172a', '#009de0', '#bae6fd')]),
+                                ], '#ffffff', '#18181b', '#18181b', '#e5e2dc')]),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#f0f9ff'], ['padding' => TF::pad('8', '16', '32', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#f7f5f0'], ['padding' => TF::pad('8', '16', '32', '16')]),
                         TF::section('sec_wl_ps', 'cols-1', [
                             TF::col('col_wl_ps', 100, [
                                 TF::widget('w_wl_px', 'parallax_showcase', [
@@ -486,20 +486,20 @@ class HomeTemplates
                                     'description' => $isIt ? 'Contenitori ecosostenibili, divisione caldo/freddo e preparazione espressa al ricevimento dell\'ordine.' : 'Eco-conscious insulated packaging, hot/cold separation, and freshly fired preparation when you tap order.',
                                     'button_text' => $isIt ? 'Ordina Adesso' : 'Order Now',
                                     'button_url' => '/local/menus',
-                                ], ['bg_color' => '#0f172a', 'text_color' => '#f8fafc', 'accent_color' => '#38bdf8', 'border_color' => '#1e293b', 'font_family' => 'Plus Jakarta Sans', 'parallax_strength' => '40']),
+                                ], ['bg_color' => '#141417', 'text_color' => '#f7f5f0', 'accent_color' => '#d4d4d8', 'border_color' => '#27272a', 'font_family' => 'Plus Jakarta Sans', 'parallax_strength' => '40']),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '20px'], [], ['padding' => TF::pad('28', '16', '24', '16')]),
                         TF::section('sec_wl_ti', 'cols-1', [
                             TF::col('col_wl_tf', 100, [
-                                TF::widget('w_wl_tf', 'ti_featured_items', ['wrapper_title' => $isIt ? 'Selezione in Evidenza' : 'Featured Highlights'], ['theme_preset' => 'nordic_cyan']),
+                                TF::widget('w_wl_tf', 'ti_featured_items', ['wrapper_title' => $isIt ? 'Selezione in Evidenza' : 'Featured Highlights'], ['theme_preset' => 'modern_light']),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('16', '16', '48', '16')]),
                     ],
                 ],
             ]),
 
-            // 12. DOORDASH ACTION RED EXPRESS
-            array_merge(TF::meta('home_doordash_express', 'home', '#ff3008'), [
+            // 12. OBSIDIAN & GOLD DIRECT EXPRESS (Antares)
+            array_merge(TF::meta('home_doordash_express', 'home', '#c9a646'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
@@ -507,33 +507,33 @@ class HomeTemplates
                             TF::col('col_dd_h', 100, [
                                 TF::widget('w_dd_hero', 'hero', [
                                     'layout' => 'split',
-                                    'badge' => $isIt ? '🔥 Consegna Gratuita con DirettoPass' : '🔥 $0 Delivery Fee on Eligible Orders',
-                                    'title' => $isIt ? 'I tuoi piatti preferiti, consegnati al volo.' : 'Your favorite cravings, delivered fast.',
-                                    'subtitle' => $isIt ? 'Inserisci il tuo indirizzo e ricevi piatti caldi o prenota il tuo tavolo.' : 'Enter your address to start a hot delivery order or reserve a dining spot.',
+                                    'badge' => $isIt ? 'Consegna Gratuita per Ordini Diretti' : 'Zero Extra Fees on Direct Orders',
+                                    'title' => $isIt ? 'I tuoi piatti preferiti, consegnati con puntualità.' : 'Your favorite cravings, delivered thoughtfully.',
+                                    'subtitle' => $isIt ? 'Inserisci il tuo indirizzo e ricevi piatti caldi o prenota il tuo tavolo.' : 'Enter your address to start a warm delivery order or reserve a dining spot.',
                                     'primary_text' => $isIt ? 'Ordina Ora' : 'Order Now',
                                     'primary_url' => '/local/menus',
                                     'secondary_text' => $isIt ? 'Catering & Box' : 'Group Catering',
                                     'secondary_url' => '/contact',
-                                ], ['bg_color' => '#ff3008', 'text_color' => '#ffffff', 'accent_color' => '#ffffff', 'border_radius' => '22', 'min_height' => '390']),
+                                ], ['bg_color' => '#141417', 'text_color' => '#f8f6f0', 'accent_color' => '#c9a646', 'border_radius' => '18', 'min_height' => '390']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('28', '16', '20', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#faf6f0'], ['padding' => TF::pad('28', '16', '20', '16')]),
                         TF::section('sec_dd_srch', 'center-focus', [
                             TF::col('col_dd_sl', 20, []),
                             TF::col('col_dd_sc', 60, [
-                                TF::widget('w_dd_ls', 'ti_local_search', ['wrapper_title' => $isIt ? 'Verifica consegna nella tua via' : 'Check street delivery now'], ['theme_preset' => 'crimson_deals', 'accent_color' => '#ff3008', 'bg_color' => '#fff5f5']),
+                                TF::widget('w_dd_ls', 'ti_local_search', ['wrapper_title' => $isIt ? 'Verifica consegna nella tua via' : 'Check street delivery now'], ['theme_preset' => 'terracotta', 'bg_color' => '#ffffff', 'border_color' => '#e8ddd2']),
                             ]),
                             TF::col('col_dd_sr', 20, []),
-                        ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('8', '16', '28', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#faf6f0'], ['padding' => TF::pad('8', '16', '28', '16')]),
                         TF::section('sec_dd_perks', 'cols-3', [
-                            TF::col('col_dd_p1', 33.333, [TF::widget('w_dd_ib1', 'icon_box', ['icon' => 'fa fa-bolt', 'title' => $isIt ? 'Consegna 25 Min' : 'Lightning Dispatch', 'description' => $isIt ? 'Preparazione immediata e consegna senza deviazioni.' : 'Direct kitchen-to-door routing with minimal wait time.'], ['icon_color' => '#ff3008', 'icon_bg' => 'rgba(255,48,8,0.10)'], ['css_class' => 'vb-tilt-card vb-reveal'])]),
-                            TF::col('col_dd_p2', 33.333, [TF::widget('w_dd_ib2', 'icon_box', ['icon' => 'fa fa-tags', 'title' => $isIt ? 'Promo Esclusive' : 'Direct Savings', 'description' => $isIt ? 'Bundle e sconti disponibili solo sul nostro store.' : 'Special family bundles and promo codes only on our site.'], ['icon_color' => '#ff3008', 'icon_bg' => 'rgba(255,48,8,0.10)'], ['css_class' => 'vb-tilt-card vb-reveal'])]),
-                            TF::col('col_dd_p3', 33.333, [TF::widget('w_dd_ib3', 'icon_box', ['icon' => 'fa fa-shield-alt', 'title' => $isIt ? 'Garanzia Caldo' : 'Freshness Guarantee', 'description' => $isIt ? 'Sigillo anti-apertura e temperatura controllata.' : 'Tamper-evident packaging sealed warm at the pass.'], ['icon_color' => '#ff3008', 'icon_bg' => 'rgba(255,48,8,0.10)'], ['css_class' => 'vb-tilt-card vb-reveal'])]),
+                            TF::col('col_dd_p1', 33.333, [TF::widget('w_dd_ib1', 'icon_box', ['icon' => 'fa fa-bolt', 'title' => $isIt ? 'Consegna 25 Min' : 'Lightning Dispatch', 'description' => $isIt ? 'Preparazione immediata e consegna senza deviazioni.' : 'Direct kitchen-to-door routing with minimal wait time.'], ['icon_color' => '#b4532a', 'icon_bg' => 'rgba(180,83,42,0.10)'], ['css_class' => 'vb-tilt-card vb-reveal'])]),
+                            TF::col('col_dd_p2', 33.333, [TF::widget('w_dd_ib2', 'icon_box', ['icon' => 'fa fa-tags', 'title' => $isIt ? 'Promo Esclusive' : 'Direct Savings', 'description' => $isIt ? 'Bundle e sconti disponibili solo sul nostro store.' : 'Special family bundles and promo codes only on our site.'], ['icon_color' => '#b4532a', 'icon_bg' => 'rgba(180,83,42,0.10)'], ['css_class' => 'vb-tilt-card vb-reveal'])]),
+                            TF::col('col_dd_p3', 33.333, [TF::widget('w_dd_ib3', 'icon_box', ['icon' => 'fa fa-shield-alt', 'title' => $isIt ? 'Garanzia Caldo' : 'Freshness Guarantee', 'description' => $isIt ? 'Sigillo anti-apertura e temperatura controllata.' : 'Tamper-evident packaging sealed warm at the pass.'], ['icon_color' => '#b4532a', 'icon_bg' => 'rgba(180,83,42,0.10)'], ['css_class' => 'vb-tilt-card vb-reveal'])]),
                         ], ['container' => 'boxed', 'gap' => '20px'], [], ['padding' => TF::pad('12', '16', '32', '16')]),
                         TF::section('sec_dd_revs', 'cols-1', [
                             TF::col('col_dd_rv', 100, [
-                                TF::widget('w_dd_trv', 'ti_reviews', ['wrapper_title' => $isIt ? 'Recensioni Clienti Live' : 'Verified Diner Reviews'], ['theme_preset' => 'crimson_deals', 'accent_color' => '#ff3008']),
+                                TF::widget('w_dd_trv', 'ti_reviews', ['wrapper_title' => $isIt ? 'Recensioni Clienti Live' : 'Verified Diner Reviews'], ['theme_preset' => 'terracotta']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#fafafa'], ['padding' => TF::pad('28', '16', '48', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#faf6f0'], ['padding' => TF::pad('28', '16', '48', '16')]),
                     ],
                 ],
             ]),
@@ -576,8 +576,8 @@ class HomeTemplates
                 ],
             ]),
 
-            // 14. WOOD-FIRED PIZZERIA & SMASH BURGER 3D EMBER
-            array_merge(TF::meta('home_street_pizzeria_fire', 'home', '#e11d48'), [
+            // 14. WOOD-FIRED PIZZERIA & SMASH BURGER 3D EMBER (Phoenix)
+            array_merge(TF::meta('home_street_pizzeria_fire', 'home', '#d19a66'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
@@ -592,24 +592,24 @@ class HomeTemplates
                                     'primary_url' => '/local/menus',
                                     'secondary_text' => $isIt ? 'Prenota Tavolo' : 'Book a Table',
                                     'secondary_url' => '/reservation',
-                                ], ['bg_color' => '#14080a', 'text_color' => '#fff1f2', 'accent_color' => '#fb7185', 'glow_color' => '#f97316', 'font_family' => 'Syne', 'min_height' => '540', 'border_radius' => '22']),
+                                ], ['bg_color' => '#14110f', 'text_color' => '#f5efe6', 'accent_color' => '#d19a66', 'glow_color' => '#e59866', 'font_family' => 'Syne', 'min_height' => '540', 'border_radius' => '20']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#14080a'], ['padding' => TF::pad('24', '16', '16', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#14110f'], ['padding' => TF::pad('24', '16', '16', '16')]),
                         TF::section('sec_pf_mq', 'cols-1', [
                             TF::col('col_pf_mq', 100, [
                                 TF::widget('w_pf_mq', 'marquee_bar', [
                                     'items' => $isIt
                                         ? "Forno a Legna 480°C\nLievitazione Naturale 72 Ore\nConsegna Termica Garantita\nPromo Weekend -10%: FIRE10"
                                         : "480°C Wood-Fired Brick Oven\n72-Hour Natural Fermentation\nThermal Insulated Dispatch\nWeekend Code: FIRE10",
-                                    'separator' => '🔥',
-                                ], ['bg_color' => '#9f1239', 'text_color' => '#fff1f2', 'border_color' => '#be123c', 'speed' => '22', 'font_size' => '13']),
+                                    'separator' => '•',
+                                ], ['bg_color' => '#1c1714', 'text_color' => '#d19a66', 'border_color' => '#2e251e', 'speed' => '24', 'font_size' => '12']),
                             ]),
                         ], ['container' => 'full', 'gap' => '0px'], [], ['padding' => TF::pad('0', '0', '0', '0')]),
                         TF::section('sec_pf_ti', 'cols-1', [
                             TF::col('col_pf_tf', 100, [
-                                TF::widget('w_pf_tf', 'ti_featured_items', ['wrapper_title' => $isIt ? 'Dal Forno & Dalla Piastra' : 'Fresh From The Oven & Grill'], ['theme_preset' => 'noir', 'accent_color' => '#fb7185', 'button_text_color' => '#ffffff', 'bg_color' => '#1f1215', 'card_bg' => '#281519', 'border_color' => '#4c1d24']),
+                                TF::widget('w_pf_tf', 'ti_featured_items', ['wrapper_title' => $isIt ? 'Dal Forno & Dalla Piastra' : 'Fresh From The Oven & Grill'], ['theme_preset' => 'espresso']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '20px'], ['background_type' => 'color', 'background_color' => '#14080a', 'color' => '#fff1f2'], ['padding' => TF::pad('32', '16', '52', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '20px'], ['background_type' => 'color', 'background_color' => '#14110f', 'color' => '#f5efe6'], ['padding' => TF::pad('32', '16', '52', '16')]),
                     ],
                 ],
             ]),

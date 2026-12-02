@@ -102,7 +102,7 @@ class ContactLandingTemplates
                 ],
             ]),
 
-            array_merge(TF::meta('landing_foodpanda_pro_pass', 'contact_landing', '#d70f64'), [
+            array_merge(TF::meta('landing_foodpanda_pro_pass', 'contact_landing', '#e5c19b'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
@@ -110,15 +110,15 @@ class ContactLandingTemplates
                             TF::col('col_lfp_h', 100, [
                                 TF::widget('w_lfp_hero', 'hero', [
                                     'layout' => 'centered',
-                                    'badge' => '💎 VIP CLUB • UNLIMITED PERKS',
-                                    'title' => $isIt ? 'Sblocca Consegne Gratis & Sconti fino al -30%' : 'Unlock Free Delivery & Up To 30% Off Weekly',
+                                    'badge' => 'VIP CLUB • PRIVATE PRIVILEGES',
+                                    'title' => $isIt ? 'Sblocca Consegne Gratis & Privilegi fino al -30%' : 'Unlock Free Delivery & Up To 30% Off Weekly',
                                     'subtitle' => $isIt ? 'Ordina direttamente dal nostro sito ufficiale e accumula vantaggi immediati su ogni piatto.' : 'Order direct from our store to unlock member-only coupons, free delivery thresholds, and VIP perks.',
                                     'primary_text' => $isIt ? 'Attiva Promo Menu' : 'Browse Member Deals',
                                     'primary_url' => '/local/menus',
                                     'secondary_text' => '',
-                                ], ['bg_color' => '#d70f64', 'text_color' => '#ffffff', 'accent_color' => '#fde047', 'min_height' => '360', 'border_radius' => '24']),
+                                ], ['bg_color' => '#261219', 'text_color' => '#f8f1eb', 'accent_color' => '#e5c19b', 'min_height' => '360', 'border_radius' => '20']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#fdf2f8'], ['padding' => TF::pad('28', '16', '20', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#140b0e'], ['padding' => TF::pad('28', '16', '20', '16')]),
                         TF::section('sec_lfp_kpi', 'cols-1', [
                             TF::col('col_lfp_k', 100, [
                                 TF::widget('w_lfp_stat', 'html', ['html' => TF::statStripHtml([
@@ -126,19 +126,19 @@ class ContactLandingTemplates
                                     ['val' => '-20%', 'label' => $isIt ? 'Codice benvenuto diretto' : 'First direct coupon'],
                                     ['val' => '2x', 'label' => $isIt ? 'Priorità in cucina' : 'Priority kitchen queue'],
                                     ['val' => '365d', 'label' => $isIt ? 'Offerte settimanali attive' : 'Weekly coupon drops'],
-                                ], '#ffffff', '#831843', '#d70f64', '#fbcfe8')]),
+                                ], '#1d1015', '#f8f1eb', '#e5c19b', 'rgba(229,193,155,0.22)')]),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#fdf2f8'], ['padding' => TF::pad('8', '16', '24', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#140b0e'], ['padding' => TF::pad('8', '16', '24', '16')]),
                         TF::section('sec_lfp_ban', 'cols-1', [
                             TF::col('col_lfp_b', 100, [
-                                TF::widget('w_lfp_pb', 'promo_banner', ['title' => $isIt ? 'Coupon VIP della Settimana' : 'This Week\'s VIP Voucher', 'subtitle' => $isIt ? 'Copia il codice e incollalo nel carrello!' : 'Copy the voucher code below at checkout!', 'coupon_code' => 'VIPCLUB20', 'button_text' => $isIt ? 'Vai al Menu' : 'Order Now'], ['bg_color' => '#831843']),
+                                TF::widget('w_lfp_pb', 'promo_banner', ['title' => $isIt ? 'Coupon VIP della Settimana' : 'This Week\'s VIP Voucher', 'subtitle' => $isIt ? 'Copia il codice e incollalo nel carrello!' : 'Copy the voucher code below at checkout!', 'coupon_code' => 'VIPCLUB20', 'button_text' => $isIt ? 'Vai al Menu' : 'Order Now'], ['bg_color' => '#261219', 'text_color' => '#f8f1eb', 'accent_color' => '#e5c19b', 'border_color' => 'rgba(229,193,155,0.28)']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('20', '16', '48', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#140b0e'], ['padding' => TF::pad('20', '16', '48', '16')]),
                     ],
                 ],
             ]),
 
-            array_merge(TF::meta('landing_doordash_catering', 'contact_landing', '#ff3008'), [
+            array_merge(TF::meta('landing_doordash_catering', 'contact_landing', '#b4532a'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
@@ -153,24 +153,24 @@ class ContactLandingTemplates
                                     'primary_url' => '#catering-form',
                                     'secondary_text' => $isIt ? 'Vedi Menu' : 'Browse Menu',
                                     'secondary_url' => '/local/menus',
-                                ], ['bg_color' => '#ff3008', 'text_color' => '#ffffff', 'accent_color' => '#ffffff', 'min_height' => '390', 'border_radius' => '22']),
+                                ], ['bg_color' => '#14110f', 'text_color' => '#f5efe6', 'accent_color' => '#d19a66', 'min_height' => '390', 'border_radius' => '18']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '18px'], [], ['padding' => TF::pad('28', '16', '24', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '18px'], ['background_type' => 'color', 'background_color' => '#faf6f0'], ['padding' => TF::pad('28', '16', '24', '16')]),
                         TF::section('sec_ldc_pkgs', 'cols-3', [
-                            TF::col('col_ldc_p1', 33.333, [TF::widget('w_ldc_d1', 'dish_card', ['badge' => '10+ Pax', 'title' => $isIt ? 'Executive Lunch Box' : 'Executive Office Box', 'price' => $isIt ? 'da € 16/pax' : 'from $17/pp', 'button_text' => $isIt ? 'Richiedi' : 'Inquire', 'button_url' => '#catering-form'], ['badge_color' => '#ff3008'], ['css_class' => 'vb-tilt-card'])]),
-                            TF::col('col_ldc_p2', 33.333, [TF::widget('w_ldc_d2', 'dish_card', ['badge' => '25+ Pax', 'title' => $isIt ? 'Team Feast & Finger Food' : 'Team Platter Feast', 'price' => $isIt ? 'da € 19/pax' : 'from $21/pp', 'button_text' => $isIt ? 'Richiedi' : 'Inquire', 'button_url' => '#catering-form'], ['badge_color' => '#dc2626'], ['css_class' => 'vb-tilt-card'])]),
-                            TF::col('col_ldc_p3', 33.333, [TF::widget('w_ldc_d3', 'dish_card', ['badge' => '50+ Pax', 'title' => $isIt ? 'Aperitivo & Buffet Completo' : 'Full Event Reception', 'price' => $isIt ? 'Su misura' : 'Custom Quote', 'button_text' => $isIt ? 'Richiedi' : 'Inquire', 'button_url' => '#catering-form'], ['badge_color' => '#0f172a'], ['css_class' => 'vb-tilt-card'])]),
+                            TF::col('col_ldc_p1', 33.333, [TF::widget('w_ldc_d1', 'dish_card', ['badge' => '10+ Pax', 'title' => $isIt ? 'Executive Lunch Box' : 'Executive Office Box', 'price' => $isIt ? 'da € 16/pax' : 'from $17/pp', 'button_text' => $isIt ? 'Richiedi' : 'Inquire', 'button_url' => '#catering-form'], ['badge_color' => '#b4532a', 'border_color' => '#e8ddd2'], ['css_class' => 'vb-tilt-card'])]),
+                            TF::col('col_ldc_p2', 33.333, [TF::widget('w_ldc_d2', 'dish_card', ['badge' => '25+ Pax', 'title' => $isIt ? 'Team Feast & Finger Food' : 'Team Platter Feast', 'price' => $isIt ? 'da € 19/pax' : 'from $21/pp', 'button_text' => $isIt ? 'Richiedi' : 'Inquire', 'button_url' => '#catering-form'], ['badge_color' => '#8c3f20', 'border_color' => '#e8ddd2'], ['css_class' => 'vb-tilt-card'])]),
+                            TF::col('col_ldc_p3', 33.333, [TF::widget('w_ldc_d3', 'dish_card', ['badge' => '50+ Pax', 'title' => $isIt ? 'Aperitivo & Buffet Completo' : 'Full Event Reception', 'price' => $isIt ? 'Su misura' : 'Custom Quote', 'button_text' => $isIt ? 'Richiedi' : 'Inquire', 'button_url' => '#catering-form'], ['badge_color' => '#18181b', 'border_color' => '#e8ddd2'], ['css_class' => 'vb-tilt-card'])]),
                         ], ['container' => 'boxed', 'gap' => '20px'], [], ['padding' => TF::pad('12', '16', '28', '16')]),
                         TF::section('sec_ldc_form', 'center-focus', [
                             TF::col('col_ldc_fl', 20, []),
-                            TF::col('col_ldc_fc', 60, [TF::widget('w_ldc_ct', 'ti_contact', ['wrapper_title' => $isIt ? 'Preventivo Catering in 24h' : 'Get Your Catering Quote Within 24h'], ['theme_preset' => 'crimson_deals', 'accent_color' => '#ff3008'])]),
+                            TF::col('col_ldc_fc', 60, [TF::widget('w_ldc_ct', 'ti_contact', ['wrapper_title' => $isIt ? 'Preventivo Catering in 24h' : 'Get Your Catering Quote Within 24h'], ['theme_preset' => 'terracotta'])]),
                             TF::col('col_ldc_fr', 20, []),
-                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#fff5f5'], ['padding' => TF::pad('28', '16', '48', '16'), 'css_id' => 'catering-form']),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#faf6f0'], ['padding' => TF::pad('28', '16', '48', '16'), 'css_id' => 'catering-form']),
                     ],
                 ],
             ]),
 
-            array_merge(TF::meta('landing_kitchen_careers_partners', 'contact_landing', '#ffc244'), [
+            array_merge(TF::meta('landing_kitchen_careers_partners', 'contact_landing', '#9bb896'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
@@ -184,19 +184,19 @@ class ContactLandingTemplates
                                     'primary_text' => $isIt ? 'Invia Candidatura' : 'Apply Now',
                                     'primary_url' => '#partner-form',
                                     'secondary_text' => '',
-                                ], ['bg_color' => '#ffc244', 'text_color' => '#1d1d1f', 'accent_color' => '#00a082', 'min_height' => '360', 'border_radius' => '26']),
+                                ], ['bg_color' => '#18211d', 'text_color' => '#edf1ed', 'accent_color' => '#9bb896', 'min_height' => '360', 'border_radius' => '20']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#fff9eb'], ['padding' => TF::pad('28', '16', '24', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#111614'], ['padding' => TF::pad('28', '16', '24', '16')]),
                         TF::section('sec_lkp_perks', 'cols-3', [
-                            TF::col('col_lkp_p1', 33.333, [TF::widget('w_lkp_ib1', 'icon_box', ['icon' => 'fa fa-clock', 'title' => $isIt ? 'Turni Flessibili' : 'Flexible Scheduling', 'description' => $isIt ? 'Organizzazione chiara e turni concordati ogni settimana.' : 'Clear weekly scheduling balancing work and life.'], ['icon_color' => '#00a082', 'icon_bg' => '#d1fae5'])]),
-                            TF::col('col_lkp_p2', 33.333, [TF::widget('w_lkp_ib2', 'icon_box', ['icon' => 'fa fa-utensils', 'title' => $isIt ? 'Pasti & Bonus' : 'Meals & Performance Bonus', 'description' => $isIt ? 'Pasto staff gratuito in turno e premi mensili sul team.' : 'Complimentary staff meals plus monthly team bonuses.'], ['icon_color' => '#00a082', 'icon_bg' => '#d1fae5'])]),
-                            TF::col('col_lkp_p3', 33.333, [TF::widget('w_lkp_ib3', 'icon_box', ['icon' => 'fa fa-chart-line', 'title' => $isIt ? 'Crescita Reale' : 'Rapid Growth Path', 'description' => $isIt ? 'Percorsi interni verso chef de partie e store manager.' : 'Clear advancement to kitchen lead or flagship store manager.'], ['icon_color' => '#00a082', 'icon_bg' => '#d1fae5'])]),
-                        ], ['container' => 'boxed', 'gap' => '20px'], [], ['padding' => TF::pad('28', '16', '20', '16')]),
+                            TF::col('col_lkp_p1', 33.333, [TF::widget('w_lkp_ib1', 'icon_box', ['icon' => 'fa fa-clock', 'title' => $isIt ? 'Turni Flessibili' : 'Flexible Scheduling', 'description' => $isIt ? 'Organizzazione chiara e turni concordati ogni settimana.' : 'Clear weekly scheduling balancing work and life.'], ['icon_color' => '#264234', 'icon_bg' => '#dce2db'])]),
+                            TF::col('col_lkp_p2', 33.333, [TF::widget('w_lkp_ib2', 'icon_box', ['icon' => 'fa fa-utensils', 'title' => $isIt ? 'Pasti & Bonus' : 'Meals & Performance Bonus', 'description' => $isIt ? 'Pasto staff gratuito in turno e premi mensili sul team.' : 'Complimentary staff meals plus monthly team bonuses.'], ['icon_color' => '#264234', 'icon_bg' => '#dce2db'])]),
+                            TF::col('col_lkp_p3', 33.333, [TF::widget('w_lkp_ib3', 'icon_box', ['icon' => 'fa fa-chart-line', 'title' => $isIt ? 'Crescita Reale' : 'Rapid Growth Path', 'description' => $isIt ? 'Percorsi interni verso chef de partie e store manager.' : 'Clear advancement to kitchen lead or flagship store manager.'], ['icon_color' => '#264234', 'icon_bg' => '#dce2db'])]),
+                        ], ['container' => 'boxed', 'gap' => '20px'], ['background_type' => 'color', 'background_color' => '#f4f2ec'], ['padding' => TF::pad('28', '16', '20', '16')]),
                         TF::section('sec_lkp_form', 'center-focus', [
                             TF::col('col_lkp_fl', 20, []),
-                            TF::col('col_lkp_fc', 60, [TF::widget('w_lkp_ct', 'ti_contact', ['wrapper_title' => $isIt ? 'Candidati o Diventa Partner' : 'Send Your Application'], ['theme_preset' => 'sunshine_pop'])]),
+                            TF::col('col_lkp_fc', 60, [TF::widget('w_lkp_ct', 'ti_contact', ['wrapper_title' => $isIt ? 'Candidati o Diventa Partner' : 'Send Your Application'], ['theme_preset' => 'modern_light'])]),
                             TF::col('col_lkp_fr', 20, []),
-                        ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('12', '16', '48', '16'), 'css_id' => 'partner-form']),
+                        ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#f4f2ec'], ['padding' => TF::pad('12', '16', '48', '16'), 'css_id' => 'partner-form']),
                     ],
                 ],
             ]),
@@ -240,19 +240,19 @@ class ContactLandingTemplates
                 ],
             ]),
 
-            array_merge(TF::meta('contact_glovo_help_center', 'contact_landing', '#00a082'), [
+            array_merge(TF::meta('contact_glovo_help_center', 'contact_landing', '#264234'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
                         TF::section('sec_cgh_top', 'cols-1', [
                             TF::col('col_cgh_h', 100, [
-                                TF::widget('w_cgh_head', 'heading', ['kicker' => $isIt ? 'Centro Assistenza Diretta' : 'Direct Support Hub', 'text' => $isIt ? 'Come possiamo aiutarti con il tuo ordine?' : 'How can we help with your order?', 'tag' => 'h1'], ['align' => 'center', 'color' => '#ffffff', 'kicker_color' => '#ffc244', 'font_size' => '38', 'font_size_tablet' => '30', 'font_size_mobile' => '25']),
+                                TF::widget('w_cgh_head', 'heading', ['kicker' => $isIt ? 'Centro Assistenza Diretta' : 'Direct Support Hub', 'text' => $isIt ? 'Come possiamo aiutarti con il tuo ordine?' : 'How can we help with your order?', 'tag' => 'h1'], ['align' => 'center', 'color' => '#f4f2ec', 'kicker_color' => '#dce2db', 'font_size' => '38', 'font_size_tablet' => '30', 'font_size_mobile' => '25']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '12px'], ['background_type' => 'color', 'background_color' => '#00a082'], ['padding' => TF::pad('40', '16', '32', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '12px'], ['background_type' => 'color', 'background_color' => '#264234'], ['padding' => TF::pad('40', '16', '32', '16')]),
                         TF::section('sec_cgh_boxes', 'cols-3', [
-                            TF::col('col_cgh_1', 33.333, [TF::widget('w_cgh_ib1', 'icon_box', ['icon' => 'fa fa-box-open', 'title' => $isIt ? 'Stato Consegna' : 'Order Tracking', 'description' => $isIt ? 'Chiamaci o scrivici per modifiche rapide prima della partenza del rider.' : 'Message or call us immediately for rapid order adjustments before dispatch.'], ['icon_color' => '#00a082', 'icon_bg' => '#d1fae5'])]),
-                            TF::col('col_cgh_2', 33.333, [TF::widget('w_cgh_ib2', 'icon_box', ['icon' => 'fa fa-allergies', 'title' => $isIt ? 'Allergie & Intolleranze' : 'Allergens & Dietary', 'description' => $isIt ? 'La cucina verifica personalmente ogni nota allergeni prima di preparare.' : 'Our kitchen checks every dietary note carefully prior to cooking.'], ['icon_color' => '#00a082', 'icon_bg' => '#d1fae5'])]),
-                            TF::col('col_cgh_3', 33.333, [TF::widget('w_cgh_ib3', 'icon_box', ['icon' => 'fa fa-file-invoice', 'title' => $isIt ? 'Fatture & Rimborsi' : 'Invoices & Refunds', 'description' => $isIt ? 'Supporto rapido su scontrini, fatture aziendali e segnalazioni.' : 'Fast assistance for receipts, business invoices, or order issues.'], ['icon_color' => '#00a082', 'icon_bg' => '#d1fae5'])]),
+                            TF::col('col_cgh_1', 33.333, [TF::widget('w_cgh_ib1', 'icon_box', ['icon' => 'fa fa-box-open', 'title' => $isIt ? 'Stato Consegna' : 'Order Tracking', 'description' => $isIt ? 'Chiamaci o scrivici per modifiche rapide prima della partenza del rider.' : 'Message or call us immediately for rapid order adjustments before dispatch.'], ['icon_color' => '#264234', 'icon_bg' => '#dce2db'])]),
+                            TF::col('col_cgh_2', 33.333, [TF::widget('w_cgh_ib2', 'icon_box', ['icon' => 'fa fa-allergies', 'title' => $isIt ? 'Allergie & Intolleranze' : 'Allergens & Dietary', 'description' => $isIt ? 'La cucina verifica personalmente ogni nota allergeni prima di preparare.' : 'Our kitchen checks every dietary note carefully prior to cooking.'], ['icon_color' => '#264234', 'icon_bg' => '#dce2db'])]),
+                            TF::col('col_cgh_3', 33.333, [TF::widget('w_cgh_ib3', 'icon_box', ['icon' => 'fa fa-file-invoice', 'title' => $isIt ? 'Fatture & Rimborsi' : 'Invoices & Refunds', 'description' => $isIt ? 'Supporto rapido su scontrini, fatture aziendali e segnalazioni.' : 'Fast assistance for receipts, business invoices, or order issues.'], ['icon_color' => '#264234', 'icon_bg' => '#dce2db'])]),
                         ], ['container' => 'boxed', 'gap' => '20px'], [], ['padding' => TF::pad('28', '16', '24', '16')]),
                         TF::section('sec_cgh_body', 'cols-2', [
                             TF::col('col_cgh_fq', 48, [
@@ -260,9 +260,9 @@ class ContactLandingTemplates
                                 TF::widget('w_cgh_inf', 'info_box', []),
                             ]),
                             TF::col('col_cgh_ct', 52, [
-                                TF::widget('w_cgh_form', 'ti_contact', ['wrapper_title' => $isIt ? 'Invia una Segnalazione Rapida' : 'Send Support Ticket'], ['theme_preset' => 'botanical_sage', 'accent_color' => '#00a082']),
+                                TF::widget('w_cgh_form', 'ti_contact', ['wrapper_title' => $isIt ? 'Invia una Segnalazione Rapida' : 'Send Support Ticket'], ['theme_preset' => 'botanical_sage']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '24px'], ['background_type' => 'color', 'background_color' => '#f8fafc'], ['padding' => TF::pad('28', '16', '48', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '24px'], ['background_type' => 'color', 'background_color' => '#f4f2ec'], ['padding' => TF::pad('28', '16', '48', '16')]),
                     ],
                 ],
             ]),

@@ -888,14 +888,14 @@ class WidgetCatalog
                 'style' => array_merge([
                     ['key' => 'theme_preset', 'label' => $t('fields.ti_theme_preset'), 'type' => 'select', 'options' => [
                         '' => $t('fields.ti_skin_inherit'),
+                        'atelier_gold' => $t('fields.ti_skin_atelier_gold'),
                         'modern_light' => $t('fields.ti_skin_modern_light'),
                         'noir' => $t('fields.ti_skin_noir'),
-                        'atelier_gold' => $t('fields.ti_skin_atelier_gold'),
-                        'mint_fresh' => $t('fields.ti_skin_mint_fresh'),
-                        'sunshine_pop' => $t('fields.ti_skin_sunshine_pop'),
-                        'nordic_cyan' => $t('fields.ti_skin_nordic_cyan'),
-                        'crimson_deals' => $t('fields.ti_skin_crimson_deals'),
+                        'espresso' => $t('fields.ti_skin_espresso'),
+                        'kyoto_matcha' => $t('fields.ti_skin_kyoto_matcha'),
+                        'burgundy' => $t('fields.ti_skin_burgundy'),
                         'botanical_sage' => $t('fields.ti_skin_botanical_sage'),
+                        'terracotta' => $t('fields.ti_skin_terracotta'),
                     ]],
                 ], $extraStyleFields, [
                     ['key' => 'accent_color', 'label' => $t('fields.accent_cta'), 'type' => 'color'],

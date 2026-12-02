@@ -12,83 +12,83 @@ class FooterTemplates
     public static function all(bool $isIt): array
     {
         return [
-            array_merge(TF::meta('footer_3col', 'footer', '#0f172a'), [
+            array_merge(TF::meta('footer_3col', 'footer', '#c9a646'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
                         TF::section('sec_ftr_1', 'cols-3', [
                             TF::col('col_ftr_1', 35, [
-                                TF::widget('w_ftr_logo', 'site_logo', ['text_fallback' => $isIt ? 'Il Nostro Ristorante' : 'Our Restaurant'], ['text_color' => '#ffffff']),
-                                TF::widget('w_ftr_txt', 'text', ['html' => '<p>'.e(LangHelper::t('defaults.site_desc')).'</p>'], ['color' => '#cbd5e1', 'font_size' => '14']),
-                                TF::widget('w_ftr_soc', 'social_links', [], ['bg_color' => 'rgba(255,255,255,0.1)', 'icon_color' => '#ffffff']),
+                                TF::widget('w_ftr_logo', 'site_logo', ['text_fallback' => $isIt ? 'ATELIER.' : 'ATELIER.'], ['text_color' => '#f8f6f0']),
+                                TF::widget('w_ftr_txt', 'text', ['html' => '<p>'.e(LangHelper::t('defaults.site_desc')).'</p>'], ['color' => '#9e9ea7', 'font_size' => '14']),
+                                TF::widget('w_ftr_soc', 'social_links', [], ['bg_color' => 'rgba(201,166,70,0.10)', 'icon_color' => '#c9a646']),
                             ]),
                             TF::col('col_ftr_2', 30, [
-                                TF::widget('w_ftr_h2', 'heading', ['text' => $isIt ? 'Link Utili' : 'Quick Links', 'tag' => 'h5'], ['color' => '#ffffff', 'font_size' => '18']),
-                                TF::widget('w_ftr_nav', 'nav_menu', ['mode' => 'ti_nav', 'ti_menu_code' => 'footer-menu', 'orientation' => 'vertical'], ['align' => 'left', 'link_color' => '#cbd5e1']),
+                                TF::widget('w_ftr_h2', 'heading', ['text' => $isIt ? 'Esplora' : 'Explore', 'tag' => 'h5'], ['color' => '#c9a646', 'font_family' => 'Cormorant Garamond', 'font_size' => '20']),
+                                TF::widget('w_ftr_nav', 'nav_menu', ['mode' => 'ti_nav', 'ti_menu_code' => 'footer-menu', 'orientation' => 'vertical'], ['align' => 'left', 'link_color' => '#d4d4d8']),
                             ]),
                             TF::col('col_ftr_3', 35, [
-                                TF::widget('w_ftr_h3', 'heading', ['text' => $isIt ? 'Resta Aggiornato' : 'Stay Updated', 'tag' => 'h5'], ['color' => '#ffffff', 'font_size' => '18']),
-                                TF::widget('w_ftr_news', 'ti_newsletter', [], ['theme_preset' => 'noir', 'accent_color' => '#ff4900', 'button_text_color' => '#ffffff', 'bg_color' => '#1e293b']),
+                                TF::widget('w_ftr_h3', 'heading', ['text' => $isIt ? 'Resta Aggiornato' : 'Private Dispatch', 'tag' => 'h5'], ['color' => '#c9a646', 'font_family' => 'Cormorant Garamond', 'font_size' => '20']),
+                                TF::widget('w_ftr_news', 'ti_newsletter', [], ['theme_preset' => 'atelier_gold']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '28px'], ['background_type' => 'color', 'background_color' => '#0f172a', 'color' => '#e2e8f0'], ['padding' => TF::pad('48', '16', '40', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '28px'], ['background_type' => 'color', 'background_color' => '#0d0d10', 'color' => '#f8f6f0', 'border_style' => 'solid', 'border_width' => '1', 'border_color' => 'rgba(212,175,55,0.20)'], ['padding' => TF::pad('52', '16', '44', '16')]),
                     ],
                 ],
             ]),
 
-            array_merge(TF::meta('footer_minimal_light', 'footer', '#64748b'), [
+            array_merge(TF::meta('footer_minimal_light', 'footer', '#18181b'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
                         TF::section('sec_fml_1', 'cols-3', [
                             TF::col('col_fml_1', 35, [
-                                TF::widget('w_fml_logo', 'site_logo', []),
-                                TF::widget('w_fml_txt', 'text', ['html' => '<p>'.e(LangHelper::t('defaults.site_desc')).'</p>'], ['font_size' => '14']),
-                                TF::widget('w_fml_soc', 'social_links', []),
+                                TF::widget('w_fml_logo', 'site_logo', [], ['text_color' => '#18181b']),
+                                TF::widget('w_fml_txt', 'text', ['html' => '<p>'.e(LangHelper::t('defaults.site_desc')).'</p>'], ['color' => '#6b6760', 'font_size' => '14']),
+                                TF::widget('w_fml_soc', 'social_links', [], ['bg_color' => '#efece6', 'icon_color' => '#18181b']),
                             ]),
                             TF::col('col_fml_2', 30, [
-                                TF::widget('w_fml_h2', 'heading', ['text' => $isIt ? 'Navigazione' : 'Navigation', 'tag' => 'h5'], ['font_size' => '17']),
-                                TF::widget('w_fml_nav', 'nav_menu', ['mode' => 'custom', 'links' => LangHelper::t('defaults.nav_links'), 'orientation' => 'vertical'], ['align' => 'left']),
+                                TF::widget('w_fml_h2', 'heading', ['text' => $isIt ? 'Navigazione' : 'Navigation', 'tag' => 'h5'], ['color' => '#18181b', 'font_family' => 'Playfair Display', 'font_size' => '19']),
+                                TF::widget('w_fml_nav', 'nav_menu', ['mode' => 'custom', 'links' => LangHelper::t('defaults.nav_links'), 'orientation' => 'vertical'], ['align' => 'left', 'link_color' => '#3f3f46']),
                             ]),
                             TF::col('col_fml_3', 35, [
-                                TF::widget('w_fml_info', 'info_box', []),
+                                TF::widget('w_fml_info', 'info_box', [], ['bg_color' => '#ffffff', 'text_color' => '#18181b', 'border_color' => '#e5e0d8']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '24px'], ['background_type' => 'color', 'background_color' => '#f8fafc', 'border_style' => 'solid', 'border_width' => '1', 'border_color' => '#e2e8f0'], ['padding' => TF::pad('40', '16', '36', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '24px'], ['background_type' => 'color', 'background_color' => '#f7f5f0', 'border_style' => 'solid', 'border_width' => '1', 'border_color' => '#e5e0d8'], ['padding' => TF::pad('48', '16', '42', '16')]),
                     ],
                 ],
             ]),
 
-            array_merge(TF::meta('footer_marketplace_4col', 'footer', '#00ccbc'), [
+            array_merge(TF::meta('footer_marketplace_4col', 'footer', '#b4532a'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
                         TF::section('sec_fm4_main', 'cols-4', [
                             TF::col('col_fm4_1', 28, [
-                                TF::widget('w_fm4_logo', 'site_logo', [], ['text_color' => '#00ccbc']),
-                                TF::widget('w_fm4_txt', 'text', ['html' => '<p>'.e(LangHelper::t('defaults.site_desc')).'</p>'], ['color' => '#cbd5e1', 'font_size' => '14']),
-                                TF::widget('w_fm4_soc', 'social_links', [], ['bg_color' => '#1e293b', 'icon_color' => '#00ccbc']),
+                                TF::widget('w_fm4_logo', 'site_logo', [], ['text_color' => '#221c18']),
+                                TF::widget('w_fm4_txt', 'text', ['html' => '<p>'.e(LangHelper::t('defaults.site_desc')).'</p>'], ['color' => '#786b62', 'font_size' => '14']),
+                                TF::widget('w_fm4_soc', 'social_links', [], ['bg_color' => '#f3ebe2', 'icon_color' => '#b4532a']),
                             ]),
                             TF::col('col_fm4_2', 20, [
-                                TF::widget('w_fm4_h2', 'heading', ['text' => $isIt ? 'Ordina Online' : 'Order Direct', 'tag' => 'h5'], ['color' => '#ffffff', 'font_size' => '16']),
-                                TF::widget('w_fm4_nav', 'nav_menu', ['mode' => 'custom', 'links' => LangHelper::t('defaults.nav_links'), 'orientation' => 'vertical'], ['link_color' => '#cbd5e1', 'gap' => '10', 'font_size' => '14']),
+                                TF::widget('w_fm4_h2', 'heading', ['text' => $isIt ? 'Ordina Online' : 'Order Direct', 'tag' => 'h5'], ['color' => '#221c18', 'font_size' => '16']),
+                                TF::widget('w_fm4_nav', 'nav_menu', ['mode' => 'custom', 'links' => LangHelper::t('defaults.nav_links'), 'orientation' => 'vertical'], ['link_color' => '#574c44', 'gap' => '10', 'font_size' => '14']),
                             ]),
                             TF::col('col_fm4_3', 24, [
-                                TF::widget('w_fm4_info', 'info_box', [], ['bg_color' => '#1e293b', 'text_color' => '#e2e8f0', 'border_color' => '#334155']),
+                                TF::widget('w_fm4_info', 'info_box', [], ['bg_color' => '#ffffff', 'text_color' => '#221c18', 'border_color' => '#eae0d5']),
                             ]),
                             TF::col('col_fm4_4', 28, [
-                                TF::widget('w_fm4_h4', 'heading', ['text' => $isIt ? 'Offerte & Sconti' : 'Deals & Drops', 'tag' => 'h5'], ['color' => '#ffffff', 'font_size' => '16']),
-                                TF::widget('w_fm4_news', 'ti_newsletter', [], ['theme_preset' => 'noir', 'accent_color' => '#00ccbc', 'button_text_color' => '#0f172a', 'bg_color' => '#1e293b', 'border_color' => '#334155']),
+                                TF::widget('w_fm4_h4', 'heading', ['text' => $isIt ? 'Newsletter' : 'Updates', 'tag' => 'h5'], ['color' => '#221c18', 'font_size' => '16']),
+                                TF::widget('w_fm4_news', 'ti_newsletter', [], ['theme_preset' => 'terracotta']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '24px'], ['background_type' => 'color', 'background_color' => '#111827', 'color' => '#cbd5e1'], ['padding' => TF::pad('48', '16', '28', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '24px'], ['background_type' => 'color', 'background_color' => '#faf6f0', 'color' => '#221c18'], ['padding' => TF::pad('48', '16', '24', '16')]),
                         TF::section('sec_fm4_pay', 'cols-1', [
                             TF::col('col_fm4_p', 100, [
-                                TF::widget('w_fm4_pay', 'html', ['html' => TF::paymentStripHtml($isIt ? 'Ordini sicuri SSL • Consegna Diretta senza intermediari' : 'SSL Encrypted Checkout • Official Direct Storefront', '#94a3b8')]),
+                                TF::widget('w_fm4_pay', 'html', ['html' => TF::paymentStripHtml($isIt ? 'Checkout diretto SSL • Nessuna commissione' : 'Encrypted Direct Checkout • Zero Intermediaries', '#786b62')]),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '12px'], ['background_type' => 'color', 'background_color' => '#111827', 'color' => '#94a3b8'], ['padding' => TF::pad('8', '16', '32', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '12px'], ['background_type' => 'color', 'background_color' => '#faf6f0'], ['padding' => TF::pad('8', '16', '32', '16')]),
                     ],
                 ],
             ]),
 
-            array_merge(TF::meta('footer_ubereats_noir_app', 'footer', '#06c167'), [
+            array_merge(TF::meta('footer_ubereats_noir_app', 'footer', '#f4f4f5'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
@@ -96,96 +96,96 @@ class FooterTemplates
                             TF::col('col_fub_1', 40, [
                                 TF::widget('w_fub_logo', 'site_logo', [], ['text_color' => '#ffffff', 'font_size' => '24']),
                                 TF::widget('w_fub_app', 'html', ['html' => TF::appBannerHtml(
-                                    $isIt ? 'Ordina ovunque ti trovi' : 'Get food on the move',
-                                    $isIt ? 'Salva i tuoi preferiti e monitora ogni consegna.' : 'Save favorites and track every kitchen drop.',
-                                    '#141416',
-                                    '#ffffff',
-                                    '#06c167',
+                                    $isIt ? 'Esperienza Mobile Diretta' : 'Direct Kitchen Access',
+                                    $isIt ? 'Ordina in un click con stato in tempo reale.' : '1-tap ordering and real-time kitchen prep.',
+                                    '#111114',
+                                    '#f4f4f5',
+                                    '#f4f4f5',
                                     '#09090b'
                                 )]),
                             ]),
                             TF::col('col_fub_2', 28, [
-                                TF::widget('w_fub_h2', 'heading', ['text' => $isIt ? 'Menu & Locali' : 'Explore Store', 'tag' => 'h5'], ['color' => '#ffffff', 'font_size' => '16']),
-                                TF::widget('w_fub_nav', 'nav_menu', ['mode' => 'custom', 'links' => LangHelper::t('defaults.nav_links'), 'orientation' => 'vertical'], ['link_color' => '#d4d4d8', 'gap' => '12', 'font_size' => '14']),
-                                TF::widget('w_fub_soc', 'social_links', [], ['bg_color' => '#27272a', 'icon_color' => '#06c167']),
+                                TF::widget('w_fub_h2', 'heading', ['text' => $isIt ? 'Esplora' : 'Explore', 'tag' => 'h5'], ['color' => '#f4f4f5', 'font_size' => '15']),
+                                TF::widget('w_fub_nav', 'nav_menu', ['mode' => 'custom', 'links' => LangHelper::t('defaults.nav_links'), 'orientation' => 'vertical'], ['link_color' => '#a1a1aa', 'gap' => '12', 'font_size' => '14']),
+                                TF::widget('w_fub_soc', 'social_links', [], ['bg_color' => '#18181b', 'icon_color' => '#f4f4f5']),
                             ]),
                             TF::col('col_fub_3', 32, [
-                                TF::widget('w_fub_h3', 'heading', ['text' => $isIt ? 'Novità & Coupon' : 'Secret Drop Alerts', 'tag' => 'h5'], ['color' => '#ffffff', 'font_size' => '16']),
+                                TF::widget('w_fub_h3', 'heading', ['text' => $isIt ? 'Inviti & Menu' : 'Private Alerts', 'tag' => 'h5'], ['color' => '#f4f4f5', 'font_size' => '15']),
                                 TF::widget('w_fub_news', 'ti_newsletter', [], ['theme_preset' => 'noir']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '28px'], ['background_type' => 'color', 'background_color' => '#09090b', 'color' => '#e4e4e7'], ['padding' => TF::pad('48', '16', '44', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '28px'], ['background_type' => 'color', 'background_color' => '#09090b', 'color' => '#f4f4f5', 'border_style' => 'solid', 'border_width' => '1', 'border_color' => 'rgba(255,255,255,0.08)'], ['padding' => TF::pad('48', '16', '44', '16')]),
                     ],
                 ],
             ]),
 
-            array_merge(TF::meta('footer_glovo_sunshine_wave', 'footer', '#ffc244'), [
+            array_merge(TF::meta('footer_glovo_sunshine_wave', 'footer', '#d19a66'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
                         TF::section('sec_fgl_main', 'cols-3', [
                             TF::col('col_fgl_1', 34, [
-                                TF::widget('w_fgl_logo', 'site_logo', [], ['text_color' => '#ffc244', 'font_size' => '23']),
-                                TF::widget('w_fgl_txt', 'text', ['html' => '<p>'.e(LangHelper::t('defaults.site_desc')).'</p>'], ['color' => '#e5e7eb', 'font_size' => '14']),
-                                TF::widget('w_fgl_soc', 'social_links', [], ['bg_color' => '#ffc244', 'icon_color' => '#1d1d1f']),
+                                TF::widget('w_fgl_logo', 'site_logo', [], ['text_color' => '#f5efe6', 'font_size' => '23']),
+                                TF::widget('w_fgl_txt', 'text', ['html' => '<p>'.e(LangHelper::t('defaults.site_desc')).'</p>'], ['color' => '#b3a598', 'font_size' => '14']),
+                                TF::widget('w_fgl_soc', 'social_links', [], ['bg_color' => 'rgba(209,154,102,0.14)', 'icon_color' => '#d19a66']),
                             ]),
                             TF::col('col_fgl_2', 30, [
-                                TF::widget('w_fgl_h2', 'heading', ['text' => $isIt ? 'Scopri di più' : 'Discover More', 'tag' => 'h5'], ['color' => '#ffc244', 'font_size' => '16']),
-                                TF::widget('w_fgl_nav', 'nav_menu', ['mode' => 'custom', 'links' => LangHelper::t('defaults.nav_links'), 'orientation' => 'vertical'], ['link_color' => '#f3f4f6', 'gap' => '11']),
+                                TF::widget('w_fgl_h2', 'heading', ['text' => $isIt ? 'Link Utili' : 'Navigation', 'tag' => 'h5'], ['color' => '#d19a66', 'font_family' => 'Lora', 'font_size' => '18']),
+                                TF::widget('w_fgl_nav', 'nav_menu', ['mode' => 'custom', 'links' => LangHelper::t('defaults.nav_links'), 'orientation' => 'vertical'], ['link_color' => '#f5efe6', 'gap' => '11']),
                             ]),
                             TF::col('col_fgl_3', 36, [
-                                TF::widget('w_fgl_info', 'info_box', [], ['bg_color' => '#26262a', 'text_color' => '#f9fafb', 'border_color' => '#3f3f46']),
+                                TF::widget('w_fgl_info', 'info_box', [], ['bg_color' => '#1c1714', 'text_color' => '#f5efe6', 'border_color' => 'rgba(209,154,102,0.22)']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '26px'], ['background_type' => 'color', 'background_color' => '#1d1d1f', 'color' => '#f9fafb'], ['padding' => TF::pad('48', '16', '28', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '26px'], ['background_type' => 'color', 'background_color' => '#14110f', 'color' => '#f5efe6'], ['padding' => TF::pad('48', '16', '28', '16')]),
                         TF::section('sec_fgl_bot', 'cols-1', [
                             TF::col('col_fgl_bt', 100, [
-                                TF::widget('w_fgl_pay', 'html', ['html' => TF::paymentStripHtml($isIt ? 'Pagamenti rapidi alla consegna o online' : 'Fast payment at the door or online', '#d4d4d8')]),
+                                TF::widget('w_fgl_pay', 'html', ['html' => TF::paymentStripHtml($isIt ? 'Servizio Diretto della Casa' : 'Official House Ordering', '#b3a598')]),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '10px'], ['background_type' => 'color', 'background_color' => '#1d1d1f'], ['padding' => TF::pad('8', '16', '28', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '10px'], ['background_type' => 'color', 'background_color' => '#14110f'], ['padding' => TF::pad('8', '16', '28', '16')]),
                     ],
                 ],
             ]),
 
-            array_merge(TF::meta('footer_foodpanda_promo_dark', 'footer', '#d70f64'), [
+            array_merge(TF::meta('footer_foodpanda_promo_dark', 'footer', '#e5c19b'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
                         TF::section('sec_ffp_main', 'cols-3', [
                             TF::col('col_ffp_1', 35, [
-                                TF::widget('w_ffp_logo', 'site_logo', [], ['text_color' => '#f472b6', 'font_size' => '22']),
-                                TF::widget('w_ffp_txt', 'text', ['html' => '<p>'.e($isIt ? 'Voucher settimanali, piatti espressi e consegna tracciata.' : 'Weekly vouchers, sizzling dishes, and direct delivery.').'</p>'], ['color' => '#fbcfe8', 'font_size' => '14']),
-                                TF::widget('w_ffp_soc', 'social_links', [], ['bg_color' => '#d70f64', 'icon_color' => '#ffffff']),
+                                TF::widget('w_ffp_logo', 'site_logo', [], ['text_color' => '#faf3ee', 'font_size' => '22']),
+                                TF::widget('w_ffp_txt', 'text', ['html' => '<p>'.e($isIt ? 'Cantina, cucina serale e ordini diretti a domicilio.' : 'Curated cellar, evening dining & direct delivery.').'</p>'], ['color' => '#baa3a7', 'font_size' => '14']),
+                                TF::widget('w_ffp_soc', 'social_links', [], ['bg_color' => 'rgba(229,193,155,0.12)', 'icon_color' => '#e5c19b']),
                             ]),
                             TF::col('col_ffp_2', 28, [
-                                TF::widget('w_ffp_h2', 'heading', ['text' => $isIt ? 'Link Rapidi' : 'Quick Links', 'tag' => 'h5'], ['color' => '#ffffff', 'font_size' => '17']),
-                                TF::widget('w_ffp_nav', 'nav_menu', ['mode' => 'custom', 'links' => LangHelper::t('defaults.nav_links'), 'orientation' => 'vertical'], ['link_color' => '#fbcfe8', 'gap' => '11']),
+                                TF::widget('w_ffp_h2', 'heading', ['text' => $isIt ? 'Il Ristorante' : 'The House', 'tag' => 'h5'], ['color' => '#e5c19b', 'font_family' => 'Cormorant Garamond', 'font_size' => '20']),
+                                TF::widget('w_ffp_nav', 'nav_menu', ['mode' => 'custom', 'links' => LangHelper::t('defaults.nav_links'), 'orientation' => 'vertical'], ['link_color' => '#faf3ee', 'gap' => '11']),
                             ]),
                             TF::col('col_ffp_3', 37, [
-                                TF::widget('w_ffp_h3', 'heading', ['text' => $isIt ? 'Ricevi Codici Sconto!' : 'Unlock Secret Coupons!', 'tag' => 'h5'], ['color' => '#ffffff', 'font_size' => '17']),
-                                TF::widget('w_ffp_news', 'ti_newsletter', [], ['theme_preset' => 'noir', 'accent_color' => '#d70f64', 'button_text_color' => '#ffffff', 'bg_color' => '#3b0724', 'border_color' => '#d70f64']),
+                                TF::widget('w_ffp_h3', 'heading', ['text' => $isIt ? 'Serate Degustazione' : 'Tasting Invites', 'tag' => 'h5'], ['color' => '#e5c19b', 'font_family' => 'Cormorant Garamond', 'font_size' => '20']),
+                                TF::widget('w_ffp_news', 'ti_newsletter', [], ['theme_preset' => 'burgundy']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '26px'], ['background_type' => 'color', 'background_color' => '#1f0b16', 'color' => '#fdf2f8'], ['padding' => TF::pad('48', '16', '42', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '26px'], ['background_type' => 'color', 'background_color' => '#140b0e', 'color' => '#faf3ee'], ['padding' => TF::pad('48', '16', '42', '16')]),
                     ],
                 ],
             ]),
 
-            array_merge(TF::meta('footer_atelier_gold_serif', 'footer', '#e6c387'), [
+            array_merge(TF::meta('footer_atelier_gold_serif', 'footer', '#9bb896'), [
                 'payload' => [
                     'version' => 1,
                     'sections' => [
                         TF::section('sec_fat_main', 'cols-3', [
                             TF::col('col_fat_1', 35, [
-                                TF::widget('w_fat_logo', 'site_logo', [], ['text_color' => '#e6c387', 'font_size' => '24']),
-                                TF::widget('w_fat_txt', 'text', ['html' => '<p>'.e(LangHelper::t('defaults.site_desc')).'</p>'], ['color' => '#e2d2be', 'font_size' => '14']),
-                                TF::widget('w_fat_soc', 'social_links', [], ['bg_color' => 'rgba(230,195,135,0.12)', 'icon_color' => '#e6c387']),
+                                TF::widget('w_fat_logo', 'site_logo', [], ['text_color' => '#f2f4f0', 'font_size' => '24']),
+                                TF::widget('w_fat_txt', 'text', ['html' => '<p>'.e(LangHelper::t('defaults.site_desc')).'</p>'], ['color' => '#9ca8a1', 'font_size' => '14']),
+                                TF::widget('w_fat_soc', 'social_links', [], ['bg_color' => 'rgba(155,184,150,0.12)', 'icon_color' => '#9bb896']),
                             ]),
                             TF::col('col_fat_2', 30, [
-                                TF::widget('w_fat_h2', 'heading', ['text' => $isIt ? 'Percorsi & Sala' : 'Dining & Hours', 'tag' => 'h4'], ['color' => '#e6c387', 'font_family' => 'Cormorant Garamond', 'font_size' => '22']),
-                                TF::widget('w_fat_nav', 'nav_menu', ['mode' => 'custom', 'links' => LangHelper::t('defaults.nav_links'), 'orientation' => 'vertical'], ['link_color' => '#fcf2e4', 'gap' => '12']),
+                                TF::widget('w_fat_h2', 'heading', ['text' => $isIt ? 'Percorsi & Sala' : 'Dining & Hours', 'tag' => 'h4'], ['color' => '#9bb896', 'font_family' => 'Fraunces', 'font_size' => '21']),
+                                TF::widget('w_fat_nav', 'nav_menu', ['mode' => 'custom', 'links' => LangHelper::t('defaults.nav_links'), 'orientation' => 'vertical'], ['link_color' => '#f2f4f0', 'gap' => '12']),
                             ]),
                             TF::col('col_fat_3', 35, [
-                                TF::widget('w_fat_info', 'info_box', [], ['bg_color' => '#180e0e', 'text_color' => '#e2d2be', 'border_color' => '#cfa96c58']),
+                                TF::widget('w_fat_info', 'info_box', [], ['bg_color' => '#18201d', 'text_color' => '#f2f4f0', 'border_color' => 'rgba(143,179,140,0.22)']),
                             ]),
-                        ], ['container' => 'boxed', 'gap' => '28px'], ['background_type' => 'color', 'background_color' => '#100b09', 'color' => '#fcf2e4', 'border_style' => 'solid', 'border_width' => '1', 'border_color' => '#cfa96c58'], ['padding' => TF::pad('48', '16', '42', '16')]),
+                        ], ['container' => 'boxed', 'gap' => '28px'], ['background_type' => 'color', 'background_color' => '#111614', 'color' => '#f2f4f0', 'border_style' => 'solid', 'border_width' => '1', 'border_color' => 'rgba(143,179,140,0.20)'], ['padding' => TF::pad('48', '16', '42', '16')]),
                     ],
                 ],
             ]),
