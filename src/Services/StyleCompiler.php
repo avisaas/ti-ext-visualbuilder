@@ -136,7 +136,7 @@ CSS;
                 $angle = HtmlSanitizer::sanitizeCssValue((string) ($style['gradient_angle'] ?? '135deg')) ?: '135deg';
                 $rules[] = "background: linear-gradient({$angle}, {$from}, {$to});";
             } elseif ($bgType === 'image' && !empty($style['background_image'])) {
-                $img = HtmlSanitizer::sanitizeUrl((string) $style['background_image'], '');
+                $img = HtmlSanitizer::resolveMediaUrl((string) $style['background_image'], '');
                 if ($img !== '') {
                     $overlay = HtmlSanitizer::sanitizeCssValue((string) ($style['overlay_color'] ?? ''));
                     if ($overlay) {

@@ -51,6 +51,33 @@ class HtmlSanitizer
         return $fallback;
     }
 
+    public static function resolveMediaUrl(?string $url, string $fallback = ''): string
+    {
+        $safe = self::sanitizeUrl($url, $fallback);
+        if ($safe === '' || $safe === $fallback) {
+            return $safe;
+        }
+
+        if (str_contains($safe, '/storage/media/uploads/') && !str_contains($safe, '..')) {
+            $parsedHost = parse_url($safe, PHP_URL_HOST);
+            $appHost = function_exists('url') ? parse_url(url('/'), PHP_URL_HOST) : null;
+            if ($parsedHost === null || $appHost === null || strcasecmp($parsedHost, $appHost) === 0) {
+                $parts = explode('/storage/media/uploads/', $safe, 2);
+                $rel = ltrim((string) strtok($parts[1] ?? '', '?#'), '/');
+                if ($rel !== '' && !str_contains($rel, '..')) {
+                    $segments = array_filter(explode('/', $rel), static fn (string $s): bool => $s !== '');
+                    $encoded = implode('/', array_map('rawurlencode', $segments));
+
+                    return function_exists('url')
+                        ? url('rossinipaolo/visualbuilder/media/'.$encoded)
+                        : '/rossinipaolo/visualbuilder/media/'.$encoded;
+                }
+            }
+        }
+
+        return $safe;
+    }
+
     public static function sanitizeId(?string $id): string
     {
         $id = trim((string) $id);

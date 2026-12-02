@@ -385,7 +385,7 @@
                     body.appendChild(makeNumberField(f.label + ' (Tablet)', node.style[f.key + '_tablet'] ?? '', f.min, f.max, (val) => { node.style[f.key + '_tablet'] = val; onMutate(false); }));
                     body.appendChild(makeNumberField(f.label + ' (Mobile)', node.style[f.key + '_mobile'] ?? '', f.min, f.max, (val) => { node.style[f.key + '_mobile'] = val; onMutate(false); }));
                 } else {
-                    const needsHtml = ['hero', 'dish_card', 'promo_banner', 'testimonial', 'info_box', 'accordion', 'icon_box', 'image', 'video', 'divider', 'map', 'site_logo', 'nav_menu', 'social_links'].includes(node.type) || node.type.startsWith('ti_');
+                    const needsHtml = ['hero', 'three_hero', 'parallax_showcase', 'marquee_bar', 'dish_card', 'promo_banner', 'testimonial', 'info_box', 'accordion', 'icon_box', 'image', 'video', 'divider', 'map', 'site_logo', 'nav_menu', 'social_links'].includes(node.type) || node.type.startsWith('ti_');
                     body.appendChild(renderFieldByType(f, node.style[f.key], (val) => {
                         node.style[f.key] = val;
                         onMutate(needsHtml);
@@ -765,27 +765,37 @@
     // Media modal
     async function openMediaModal(cb) {
         mediaCallback = cb;
+        const searchEl = document.getElementById('vbMediaSearch');
+        if (searchEl) searchEl.value = '';
         document.getElementById('vbMediaModal').classList.add('is-open');
-        await loadMedia('');
+        await loadMedia('', true);
     }
 
-    async function loadMedia(search) {
+    async function loadMedia(search, fresh, highlightPath) {
         const grid = document.getElementById('vbMediaGrid');
         grid.innerHTML = escHtml(t('media_loading', 'Loading media...'));
-        const res = await fetch(boot.apiBase + '/media?search=' + encodeURIComponent(search || ''));
+        const qs = new URLSearchParams({
+            search: search || '',
+            ui_lang: boot.uiLocale || 'en',
+        });
+        if (fresh) qs.set('fresh', '1');
+        const res = await fetch(boot.apiBase + '/media?' + qs.toString(), {
+            headers: { 'Accept': 'application/json' },
+        });
         const data = await res.json();
         grid.innerHTML = '';
-        (data.files || []).forEach((f) => {
+        const files = data.files || [];
+        files.forEach((f) => {
             const tile = document.createElement('div');
-            tile.className = 'vb-media-tile';
-            tile.innerHTML = `<img src="${f.url}" alt=""><span>${f.name}</span>`;
+            tile.className = 'vb-media-tile' + (highlightPath && f.path === highlightPath ? ' is-highlight' : '');
+            tile.innerHTML = `<img src="${escHtml(f.url)}" alt="${escHtml(f.name)}" loading="lazy"><span>${escHtml(f.name)}</span>`;
             tile.addEventListener('click', () => {
                 if (mediaCallback) mediaCallback(f.url);
                 document.getElementById('vbMediaModal').classList.remove('is-open');
             });
             grid.appendChild(tile);
         });
-        if (!(data.files || []).length) {
+        if (!files.length) {
             grid.innerHTML = `<p style="color:var(--s-muted)">${escHtml(t('media_empty', 'No images found. Use "Upload Image" above.'))}</p>`;
         }
     }
@@ -994,21 +1004,30 @@
 
     document.getElementById('vbMediaSearch').addEventListener('input', (e) => loadMedia(e.target.value));
     document.getElementById('vbMediaFile').addEventListener('change', async (e) => {
-        const file = e.target.files?.[0];
+        const inputEl = e.target;
+        const file = inputEl.files?.[0];
         if (!file) return;
         const fd = new FormData();
         fd.append('file', file);
-        const res = await fetch(boot.apiBase + '/media/upload?ui_lang=' + encodeURIComponent(boot.uiLocale || 'en'), {
-            method: 'POST',
-            headers: { 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json' },
-            body: fd,
-        });
-        const data = await res.json();
-        if (res.ok && data.ok) {
-            toast(t('toast_img_uploaded', 'Image uploaded!'));
-            await loadMedia('');
-        } else {
-            toast(data.error || t('err_upload', 'Upload failed'), true);
+        try {
+            const res = await fetch(boot.apiBase + '/media/upload?ui_lang=' + encodeURIComponent(boot.uiLocale || 'en'), {
+                method: 'POST',
+                headers: { 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json' },
+                body: fd,
+            });
+            const data = await res.json();
+            if (res.ok && data.ok) {
+                toast(t('toast_img_uploaded', 'Image uploaded!'));
+                const searchEl = document.getElementById('vbMediaSearch');
+                if (searchEl) searchEl.value = '';
+                await loadMedia('', true, data.path);
+            } else {
+                toast(data.error || t('err_upload', 'Upload failed'), true);
+            }
+        } catch (err) {
+            toast(err.message || t('err_upload', 'Upload failed'), true);
+        } finally {
+            inputEl.value = '';
         }
     });
 

@@ -4,7 +4,7 @@
 <div class="container-fluid py-3">
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
         <div>
-            <h4 class="mb-1 fw-bold">{{ $t('admin.title') }} <span class="badge bg-primary ms-1">v1.0</span></h4>
+            <h4 class="mb-1 fw-bold">{{ $t('admin.title') }} <span class="badge bg-primary ms-1">v1.1</span></h4>
             <p class="text-muted mb-0">{{ $t('admin.active_theme') }}: <strong>{{ $themeName }}</strong> (<code>{{ $themeCode }}</code>)</p>
         </div>
         <div class="d-flex flex-wrap align-items-center gap-2">

@@ -514,12 +514,229 @@
   font-size: 0.9rem;
 }
 
+/* Modern Three.js WebGL Hero */
+.vb-three-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  padding: clamp(48px, 8vw, 96px) clamp(24px, 6vw, 72px);
+}
+
+.vb-three-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.vb-three-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.vb-three-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+}
+
+.vb-three-badge {
+  margin: 0 0 14px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.vb-three-title {
+  margin: 0 0 18px;
+  font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.vb-three-sub {
+  margin: 0 0 28px;
+  font-size: 1.06rem;
+  line-height: 1.65;
+  opacity: 0.88;
+  max-width: 580px;
+}
+
+/* Parallax Showcase & 3D Tilt */
+.vb-parallax-showcase {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 5vw, 60px);
+}
+
+.vb-ps-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.vb-ps-media {
+  border: 1px solid rgba(207, 169, 108, 0.35);
+  padding: 8px;
+  background: rgba(16, 11, 9, 0.65);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  will-change: transform;
+}
+
+.vb-ps-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.vb-ps-title {
+  margin: 0 0 16px;
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.vb-ps-desc {
+  margin: 0 0 24px;
+  line-height: 1.7;
+  opacity: 0.88;
+  max-width: 500px;
+}
+
+.vb-ps-depth {
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: clamp(40px, 7vw, 84px);
+}
+
+.vb-ps-depth .vb-ps-copy {
+  max-width: 520px;
+}
+
+.vb-tilt-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+/* Kinetic Marquee Ribbon */
+.vb-marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 14px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+}
+
+.vb-marquee-track {
+  display: inline-flex;
+  width: max-content;
+  animation: vb-marquee-scroll var(--vb-mq-speed, 26s) linear infinite;
+}
+
+.vb-marquee:hover .vb-marquee-track {
+  animation-play-state: paused;
+}
+
+.vb-marquee-group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.vb-mq-item {
+  padding: 0 18px;
+}
+
+.vb-mq-sep {
+  opacity: 0.65;
+}
+
+@keyframes vb-marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Modern Nav Presets & Glassmorphism */
+.vb-atelier-nav .vb-nav-link {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+}
+
+.vb-atelier-nav .vb-nav-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.vb-glass-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.vb-glass-nav .vb-nav-link {
+  padding: 7px 14px;
+  border-radius: 9px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.vb-glass-nav .vb-nav-link:hover {
+  opacity: 1;
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.vb-glass-card {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Scroll Reveal (live storefront only when body gets .vb-anim-ready) */
+.vb-anim-ready .vb-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vb-anim-ready .vb-reveal.is-inview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vb-marquee-track { animation: none; }
+  .vb-anim-ready .vb-reveal { opacity: 1; transform: none; transition: none; }
+}
+
 @media (max-width: 767px) {
   .vb-section-inner {
     grid-template-columns: 1fr !important;
   }
-  .vb-hero-split {
+  .vb-hero-split,
+  .vb-ps-grid {
     grid-template-columns: 1fr;
     padding: 24px;
+  }
+  .vb-ps-depth {
+    background-attachment: scroll !important;
+    justify-content: flex-start;
   }
 }

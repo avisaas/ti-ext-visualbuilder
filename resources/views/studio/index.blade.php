@@ -9,7 +9,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $t('studio.page_title') }} — {{ $initialState['title'] ?? 'Editor' }}</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="{{ $assetBase }}/studio.css?v=1.0.3">
+    <link rel="stylesheet" href="{{ $assetBase }}/studio.css?v=1.1.0">
 </head>
 <body class="vb-studio-body">
     <div id="vbStudio" class="vb-studio">
@@ -242,6 +242,6 @@
             state: @json($initialState),
         };
     </script>
-    <script src="{{ $assetBase }}/studio.js?v=1.0.3"></script>
+    <script src="{{ $assetBase }}/studio.js?v=1.1.0"></script>
 </body>
 </html>

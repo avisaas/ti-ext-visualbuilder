@@ -16,6 +16,9 @@ Route::middleware(config('igniter-routes.middleware', ['web', 'igniter']))
         $router->get('rossinipaolo/visualbuilder/assets/{file}', [AssetController::class, 'show'])
             ->where('file', '[A-Za-z0-9._-]+')
             ->name('rossinipaolo.visualbuilder.assets');
+        $router->get('rossinipaolo/visualbuilder/media/{path}', [MediaApiController::class, 'serve'])
+            ->where('path', '[A-Za-z0-9._\/-]+')
+            ->name('rossinipaolo.visualbuilder.media');
     });
 
 Route::middleware(config('igniter-routes.adminMiddleware', ['web', 'igniter', 'igniter:admin']))
