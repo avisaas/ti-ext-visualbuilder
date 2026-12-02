@@ -951,16 +951,20 @@
             return;
         }
 
+        let activeTplId = '';
+        try {
+            activeTplId = localStorage.getItem(`vb_tpl:${state.targetType}:${state.targetCode}`) || '';
+        } catch (_) {}
+
         list.forEach((tpl) => {
             const secCount = (tpl.payload && Array.isArray(tpl.payload.sections)) ? tpl.payload.sections.length : 0;
-            const accent = tpl.accent || '#6c3bf5';
+            const isActive = tpl.id === activeTplId;
             const card = document.createElement('div');
-            card.className = 'vb-tpl-card';
-            card.style.setProperty('--tpl-accent', accent);
+            card.className = 'vb-tpl-card' + (isActive ? ' is-active' : '');
             card.innerHTML = `
                 <div class="vb-tpl-head">
                     <h4>${escHtml(tpl.name)}</h4>
-                    <span class="vb-tpl-badge" style="background:${escHtml(accent)}">${escHtml(tpl.badge || tpl.category)}</span>
+                    <span class="vb-tpl-badge">${escHtml(tpl.badge || tpl.category)}</span>
                 </div>
                 <div class="vb-tpl-meta"><i class="fa fa-layer-group"></i><span>${secCount} ${escHtml(t('tpl_sections_label', 'sections'))}</span></div>
                 <p title="${escHtml(tpl.description)}">${escHtml(tpl.description)}</p>
@@ -982,6 +986,9 @@
             const tpl = (boot.templates || []).find((item) => item.id === tplId);
             if (!tpl || !tpl.payload) return;
 
+            try {
+                localStorage.setItem(`vb_tpl:${state.targetType}:${state.targetCode}`, tplId);
+            } catch (_) {}
             document.getElementById('vbTemplatesModal').classList.remove('is-open');
             try {
                 const cloned = clonePayloadWithFreshIds(tpl.payload);

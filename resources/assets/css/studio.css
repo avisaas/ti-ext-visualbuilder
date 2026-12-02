@@ -773,13 +773,23 @@ html, body.vb-studio-body {
 .vb-tpl-card {
   background: var(--s-bg);
   border: 1px solid var(--s-border);
-  border-top: 4px solid var(--tpl-accent, #6c3bf5);
-  border-radius: 12px;
-  padding: 14px 16px;
+  border-radius: 10px;
+  padding: 15px 16px;
   display: flex;
   flex-direction: column;
   gap: 8px;
   position: relative;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.vb-tpl-card:hover {
+  border-color: #475569;
+}
+
+.vb-tpl-card.is-active {
+  border-color: var(--s-accent);
+  background: #131c31;
+  box-shadow: 0 0 0 1px rgba(108, 59, 245, 0.35);
 }
 
 .vb-tpl-head {
@@ -791,13 +801,22 @@ html, body.vb-studio-body {
 
 .vb-tpl-badge {
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
-  padding: 3px 8px;
-  border-radius: 999px;
-  color: #fff;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--s-muted);
+  border: 1px solid var(--s-border);
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.vb-tpl-card.is-active .vb-tpl-badge {
+  background: var(--s-accent);
+  border-color: var(--s-accent);
+  color: #ffffff;
 }
 
 .vb-tpl-meta {
