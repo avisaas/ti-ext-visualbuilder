@@ -150,7 +150,7 @@ class MenuTemplates
                     'version' => 1,
                     'sections' => [
                         TF::section('sec_mfp_deals', 'cols-2', [
-                            TF::col('col_mfp_d1', 50, [TF::widget('w_mfp_b1', 'promo_banner', ['title' => $isIt ? '-15% Ordine Web' : '15% Off Direct', 'subtitle' => $isIt ? 'Valido su tutto il menu' : 'Valid storewide tonight', 'coupon_code' => 'PANDA15', 'button_text' => ''], ['bg_color' => '#d70f64', 'border_radius' => '16'])]),
+                            TF::col('col_mfp_d1', 50, [TF::widget('w_mfp_b1', 'promo_banner', ['title' => $isIt ? '-15% Ordine Web' : '15% Off Direct', 'subtitle' => $isIt ? 'Valido su tutto il menu' : 'Valid storewide tonight', 'coupon_code' => 'PAVO15', 'button_text' => ''], ['bg_color' => '#d70f64', 'border_radius' => '16'])]),
                             TF::col('col_mfp_d2', 50, [TF::widget('w_mfp_b2', 'promo_banner', ['title' => $isIt ? 'Consegna Gratis €25+' : 'Free Delivery $25+', 'subtitle' => $isIt ? 'Applicabile al checkout' : 'Apply right in your bag', 'coupon_code' => 'FREEDEL', 'button_text' => ''], ['bg_color' => '#9d174d', 'border_radius' => '16'])]),
                         ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#fdf2f8'], ['padding' => TF::pad('20', '16', '14', '16')]),
                         TF::section('sec_mfp_top', 'sidebar-right', [

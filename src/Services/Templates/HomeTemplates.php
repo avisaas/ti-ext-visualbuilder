@@ -277,8 +277,8 @@ class HomeTemplates
                             TF::col('col_glv_mq', 100, [
                                 TF::widget('w_glv_mq', 'marquee_bar', [
                                     'items' => $isIt
-                                        ? "Consegna Express in 25 Min\nZero Commissioni Nascoste\nBurger, Pizza, Sushi & Dolci\nCodice: GLOVOWEB -15%"
-                                        : "25-Min Express Dispatch\nZero Hidden App Fees\nBurgers, Pizza, Sushi & Sweets\nUse Code: GLOVOWEB 15% Off",
+                                        ? "Consegna Express in 25 Min\nZero Commissioni Nascoste\nBurger, Pizza, Sushi & Dolci\nCodice: HELIOS15 -15%"
+                                        : "25-Min Express Dispatch\nZero Hidden App Fees\nBurgers, Pizza, Sushi & Sweets\nUse Code: HELIOS15 15% Off",
                                     'separator' => '⚡',
                                 ], ['bg_color' => '#00a082', 'text_color' => '#ffffff', 'border_color' => '#00876e', 'speed' => '22', 'font_size' => '13']),
                             ]),
@@ -411,7 +411,7 @@ class HomeTemplates
                                 TF::widget('w_fp_pb', 'promo_banner', [
                                     'title' => $isIt ? '💖 -20% di Benvenuto sul tuo ordine diretto!' : '💖 20% Off Your First Direct Order!',
                                     'subtitle' => $isIt ? 'Copia il codice promo e applicalo subito nel carrello.' : 'Copy this voucher code and apply it straight at checkout.',
-                                    'coupon_code' => 'PANDA20',
+                                    'coupon_code' => 'LYRA20',
                                     'button_text' => $isIt ? 'Usa Ora' : 'Claim Deal',
                                     'button_url' => '/local/menus',
                                 ], ['bg_color' => '#d70f64', 'text_color' => '#ffffff', 'border_radius' => '18']),
@@ -457,7 +457,7 @@ class HomeTemplates
                             TF::col('col_wl_h', 100, [
                                 TF::widget('w_wl_hero', 'hero', [
                                     'layout' => 'split',
-                                    'badge' => $isIt ? 'Wolt Style UX • Precisione & Velocità' : 'Nordic Express UX • Precision Delivery',
+                                    'badge' => $isIt ? 'Nordic Express • Precisione & Velocità' : 'Nordic Express • Precision Delivery',
                                     'title' => $isIt ? 'Scopri e ordina il meglio della nostra cucina.' : 'Discover and get great food effortlessly.',
                                     'subtitle' => $isIt ? 'Interfaccia ultra pulita, tempi reali minuto per minuto e packaging curato in ogni dettaglio.' : 'Seamless browsing, hyper-accurate arrival times, and temperature-locked packaging.',
                                     'primary_text' => $isIt ? 'Apri il Menu' : 'Open Menu',

@@ -953,36 +953,52 @@
 
         list.forEach((tpl) => {
             const secCount = (tpl.payload && Array.isArray(tpl.payload.sections)) ? tpl.payload.sections.length : 0;
+            const accent = tpl.accent || '#6c3bf5';
             const card = document.createElement('div');
             card.className = 'vb-tpl-card';
+            card.style.setProperty('--tpl-accent', accent);
             card.innerHTML = `
-                <div class="vb-tpl-swatch" style="background:${escHtml(tpl.accent || '#6c3bf5')}"></div>
                 <div class="vb-tpl-head">
                     <h4>${escHtml(tpl.name)}</h4>
-                    <span class="vb-tpl-badge" style="background:${escHtml(tpl.accent || '#6c3bf5')}">${escHtml(tpl.badge || tpl.category)}</span>
+                    <span class="vb-tpl-badge" style="background:${escHtml(accent)}">${escHtml(tpl.badge || tpl.category)}</span>
                 </div>
                 <div class="vb-tpl-meta"><i class="fa fa-layer-group"></i><span>${secCount} ${escHtml(t('tpl_sections_label', 'sections'))}</span></div>
-                <p>${escHtml(tpl.description)}</p>
+                <p title="${escHtml(tpl.description)}">${escHtml(tpl.description)}</p>
                 <div class="vb-tpl-btns">
-                    <button type="button" class="vb-btn-primary" data-mode="replace">${escHtml(t('tpl_use', 'Use Template'))}</button>
-                    <button type="button" class="vb-btn-secondary" data-mode="append" title="${escHtml(t('tpl_append_title', 'Append these sections to the bottom of the page'))}">${escHtml(t('tpl_append', '+ Append'))}</button>
+                    <button type="button" class="vb-btn-primary" data-tpl-id="${escHtml(tpl.id)}" data-mode="replace">${escHtml(t('tpl_use', 'Use Template'))}</button>
+                    <button type="button" class="vb-btn-secondary" data-tpl-id="${escHtml(tpl.id)}" data-mode="append" title="${escHtml(t('tpl_append_title', 'Append these sections to the bottom of the page'))}">${escHtml(t('tpl_append', '+ Append'))}</button>
                 </div>`;
-            card.querySelector('[data-mode="replace"]').addEventListener('click', async () => {
-                state.payload = clonePayloadWithFreshIds(tpl.payload);
-                pushHistory();
-                document.getElementById('vbTemplatesModal').classList.remove('is-open');
-                await refreshCanvasOnServer();
-                toast(t('toast_tpl_applied', 'Template applied to draft!'));
-            });
-            card.querySelector('[data-mode="append"]').addEventListener('click', async () => {
-                const cloned = clonePayloadWithFreshIds(tpl.payload);
-                state.payload.sections = (state.payload.sections || []).concat(cloned.sections || []);
-                pushHistory();
-                document.getElementById('vbTemplatesModal').classList.remove('is-open');
-                await refreshCanvasOnServer();
-                toast(t('toast_tpl_appended', 'Sections appended to page!'));
-            });
             grid.appendChild(card);
+        });
+    }
+
+    const vbTplGrid = document.getElementById('vbTemplatesGrid');
+    if (vbTplGrid) {
+        vbTplGrid.addEventListener('click', async (e) => {
+            const btn = e.target.closest('button[data-mode][data-tpl-id]');
+            if (!btn) return;
+            const tplId = btn.getAttribute('data-tpl-id');
+            const mode = btn.getAttribute('data-mode');
+            const tpl = (boot.templates || []).find((item) => item.id === tplId);
+            if (!tpl || !tpl.payload) return;
+
+            document.getElementById('vbTemplatesModal').classList.remove('is-open');
+            try {
+                const cloned = clonePayloadWithFreshIds(tpl.payload);
+                if (mode === 'append') {
+                    state.payload.sections = (state.payload.sections || []).concat(cloned.sections || []);
+                    pushHistory();
+                    await refreshCanvasOnServer();
+                    toast(t('toast_tpl_appended', 'Sections appended to page!'));
+                } else {
+                    state.payload = cloned;
+                    pushHistory();
+                    await refreshCanvasOnServer();
+                    toast(t('toast_tpl_applied', 'Template applied to draft!'));
+                }
+            } catch (err) {
+                toast(err.message || t('api_error', 'API error'), true);
+            }
         });
     }
 
