@@ -1,0 +1,57 @@
+{
+    "name": "rossinipaolo/ti-ext-visualbuilder",
+    "type": "tastyigniter-package",
+    "description": "Elementor-style live drag-and-drop Visual UI & Theme Builder for TastyIgniter v4.0+.",
+    "keywords": [
+        "tastyigniter",
+        "extension",
+        "visual-builder",
+        "page-builder",
+        "theme-editor",
+        "elementor"
+    ],
+    "homepage": "https://github.com/rossinipaolo/ti-ext-visualbuilder",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Paolo Rossini",
+            "email": "tipaolorossiniweb@gmail.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/rossinipaolo/ti-ext-visualbuilder/issues",
+        "source": "https://github.com/rossinipaolo/ti-ext-visualbuilder"
+    },
+    "require": {
+        "php": "^8.2",
+        "tastyigniter/core": "^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "RossiniPaolo\\VisualBuilder\\": "src/"
+        }
+    },
+    "extra": {
+        "tastyigniter-extension": {
+            "code": "rossinipaolo.visualbuilder",
+            "name": "Visual Builder",
+            "icon": {
+                "class": "fa fa-magic",
+                "color": "#FFFFFF",
+                "backgroundColor": "#6C3BF5"
+            },
+            "homepage": "https://github.com/rossinipaolo/ti-ext-visualbuilder"
+        },
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true
+        },
+        "sort-packages": true
+    }
+}

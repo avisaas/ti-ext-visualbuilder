@@ -1,0 +1,151 @@
+.vb-canvas[data-vb-editable="1"] {
+  min-height: 240px;
+  padding-bottom: 48px;
+}
+
+.vb-canvas[data-vb-editable="1"] .vb-section {
+  outline: 1px dashed transparent;
+  transition: outline-color 0.12s ease;
+}
+
+.vb-canvas[data-vb-editable="1"] .vb-section:hover {
+  outline: 1px dashed #6366f1;
+}
+
+.vb-canvas[data-vb-editable="1"] .vb-section.vb-is-selected {
+  outline: 2px solid #4f46e5;
+}
+
+.vb-canvas[data-vb-editable="1"] .vb-column {
+  min-height: 64px;
+  outline: 1px dashed rgba(14, 165, 233, 0.25);
+  transition: outline-color 0.12s ease, background-color 0.12s ease;
+}
+
+.vb-canvas[data-vb-editable="1"] .vb-column:hover {
+  outline: 1px dashed #0ea5e9;
+}
+
+.vb-canvas[data-vb-editable="1"] .vb-column.vb-is-selected {
+  outline: 2px solid #0284c7;
+}
+
+.vb-canvas[data-vb-editable="1"] .vb-column.vb-drop-active {
+  background: rgba(108, 59, 245, 0.06);
+  outline: 2px dashed #6c3bf5;
+}
+
+.vb-canvas[data-vb-editable="1"] .vb-widget {
+  cursor: pointer;
+  outline: 1px solid transparent;
+  transition: outline-color 0.12s ease;
+}
+
+.vb-canvas[data-vb-editable="1"] .vb-widget:hover {
+  outline: 1px solid #a855f7;
+}
+
+.vb-canvas[data-vb-editable="1"] .vb-widget.vb-is-selected {
+  outline: 2px solid #6c3bf5;
+}
+
+.vb-canvas[data-vb-editable="1"] .vb-widget.vb-drop-before {
+  box-shadow: 0 -3px 0 0 #6c3bf5;
+}
+
+.vb-canvas[data-vb-editable="1"] .vb-widget.vb-drop-after {
+  box-shadow: 0 3px 0 0 #6c3bf5;
+}
+
+.vb-el-toolbar {
+  position: fixed;
+  z-index: 999990;
+  display: none;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: #1e1b4b;
+  color: #ffffff;
+  font: 600 11px/1 Inter, system-ui, sans-serif;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  pointer-events: auto;
+}
+
+.vb-el-toolbar.is-visible {
+  display: inline-flex;
+}
+
+.vb-el-toolbar .vb-tb-label {
+  padding: 3px 6px;
+  color: #c4b5fd;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.vb-el-toolbar button {
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+  padding: 4px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.vb-el-toolbar button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.vb-el-toolbar button.vb-tb-del:hover {
+  background: #dc2626;
+}
+
+.vb-col-drop-empty {
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 20px 12px;
+  text-align: center;
+  color: #64748b;
+  font-size: 12px;
+  background: rgba(248, 250, 252, 0.7);
+}
+
+.vb-empty-canvas {
+  padding: 48px 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.vb-empty-card {
+  max-width: 440px;
+  width: 100%;
+  padding: 32px 24px;
+  border-radius: 16px;
+  border: 2px dashed #c4b5fd;
+  background: #f5f3ff;
+  text-align: center;
+  color: #1e1b4b;
+}
+
+.vb-empty-card p {
+  margin: 8px 0 18px;
+  color: #475569;
+  font-size: 14px;
+}
+
+.vb-add-first-section {
+  background: #6c3bf5;
+  color: #fff;
+  border: 0;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[contenteditable="true"].vb-inline-active {
+  outline: 2px solid #22c55e !important;
+  border-radius: 4px;
+  cursor: text;
+}
