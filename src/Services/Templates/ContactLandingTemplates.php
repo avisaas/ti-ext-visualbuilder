@@ -94,7 +94,7 @@ class ContactLandingTemplates
                         TF::section('sec_lae_bk', 'center-focus', [
                             TF::col('col_lae_bl', 20, []),
                             TF::col('col_lae_bc', 60, [
-                                TF::widget('w_lae_book', 'ti_booking', ['wrapper_title' => $isIt ? 'Conferma la tua Prenotazione' : 'Confirm Your Table'], ['bg_color' => '#ffffff', 'border_radius' => '16']),
+                                TF::widget('w_lae_book', 'ti_booking', ['wrapper_title' => $isIt ? 'Conferma la tua Prenotazione' : 'Confirm Your Table'], ['theme_preset' => 'atelier_gold']),
                             ]),
                             TF::col('col_lae_br', 20, []),
                         ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#100b09'], ['padding' => TF::pad('24', '16', '52', '16'), 'css_id' => 'book']),
@@ -163,7 +163,7 @@ class ContactLandingTemplates
                         ], ['container' => 'boxed', 'gap' => '20px'], [], ['padding' => TF::pad('12', '16', '28', '16')]),
                         TF::section('sec_ldc_form', 'center-focus', [
                             TF::col('col_ldc_fl', 20, []),
-                            TF::col('col_ldc_fc', 60, [TF::widget('w_ldc_ct', 'ti_contact', ['wrapper_title' => $isIt ? 'Preventivo Catering in 24h' : 'Get Your Catering Quote Within 24h'])]),
+                            TF::col('col_ldc_fc', 60, [TF::widget('w_ldc_ct', 'ti_contact', ['wrapper_title' => $isIt ? 'Preventivo Catering in 24h' : 'Get Your Catering Quote Within 24h'], ['theme_preset' => 'crimson_deals', 'accent_color' => '#ff3008'])]),
                             TF::col('col_ldc_fr', 20, []),
                         ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#fff5f5'], ['padding' => TF::pad('28', '16', '48', '16'), 'css_id' => 'catering-form']),
                     ],
@@ -194,7 +194,7 @@ class ContactLandingTemplates
                         ], ['container' => 'boxed', 'gap' => '20px'], [], ['padding' => TF::pad('28', '16', '20', '16')]),
                         TF::section('sec_lkp_form', 'center-focus', [
                             TF::col('col_lkp_fl', 20, []),
-                            TF::col('col_lkp_fc', 60, [TF::widget('w_lkp_ct', 'ti_contact', ['wrapper_title' => $isIt ? 'Candidati o Diventa Partner' : 'Send Your Application'])]),
+                            TF::col('col_lkp_fc', 60, [TF::widget('w_lkp_ct', 'ti_contact', ['wrapper_title' => $isIt ? 'Candidati o Diventa Partner' : 'Send Your Application'], ['theme_preset' => 'sunshine_pop'])]),
                             TF::col('col_lkp_fr', 20, []),
                         ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('12', '16', '48', '16'), 'css_id' => 'partner-form']),
                     ],
@@ -260,7 +260,7 @@ class ContactLandingTemplates
                                 TF::widget('w_cgh_inf', 'info_box', []),
                             ]),
                             TF::col('col_cgh_ct', 52, [
-                                TF::widget('w_cgh_form', 'ti_contact', ['wrapper_title' => $isIt ? 'Invia una Segnalazione Rapida' : 'Send Support Ticket']),
+                                TF::widget('w_cgh_form', 'ti_contact', ['wrapper_title' => $isIt ? 'Invia una Segnalazione Rapida' : 'Send Support Ticket'], ['theme_preset' => 'botanical_sage', 'accent_color' => '#00a082']),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '24px'], ['background_type' => 'color', 'background_color' => '#f8fafc'], ['padding' => TF::pad('28', '16', '48', '16')]),
                     ],

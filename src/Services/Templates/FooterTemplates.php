@@ -28,7 +28,7 @@ class FooterTemplates
                             ]),
                             TF::col('col_ftr_3', 35, [
                                 TF::widget('w_ftr_h3', 'heading', ['text' => $isIt ? 'Resta Aggiornato' : 'Stay Updated', 'tag' => 'h5'], ['color' => '#ffffff', 'font_size' => '18']),
-                                TF::widget('w_ftr_news', 'ti_newsletter', []),
+                                TF::widget('w_ftr_news', 'ti_newsletter', [], ['theme_preset' => 'noir', 'accent_color' => '#ff4900', 'button_text_color' => '#ffffff', 'bg_color' => '#1e293b']),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '28px'], ['background_type' => 'color', 'background_color' => '#0f172a', 'color' => '#e2e8f0'], ['padding' => TF::pad('48', '16', '40', '16')]),
                     ],
@@ -76,7 +76,7 @@ class FooterTemplates
                             ]),
                             TF::col('col_fm4_4', 28, [
                                 TF::widget('w_fm4_h4', 'heading', ['text' => $isIt ? 'Offerte & Sconti' : 'Deals & Drops', 'tag' => 'h5'], ['color' => '#ffffff', 'font_size' => '16']),
-                                TF::widget('w_fm4_news', 'ti_newsletter', [], ['bg_color' => '#1e293b', 'border_color' => '#334155']),
+                                TF::widget('w_fm4_news', 'ti_newsletter', [], ['theme_preset' => 'noir', 'accent_color' => '#00ccbc', 'button_text_color' => '#0f172a', 'bg_color' => '#1e293b', 'border_color' => '#334155']),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '24px'], ['background_type' => 'color', 'background_color' => '#111827', 'color' => '#cbd5e1'], ['padding' => TF::pad('48', '16', '28', '16')]),
                         TF::section('sec_fm4_pay', 'cols-1', [
@@ -111,7 +111,7 @@ class FooterTemplates
                             ]),
                             TF::col('col_fub_3', 32, [
                                 TF::widget('w_fub_h3', 'heading', ['text' => $isIt ? 'Novità & Coupon' : 'Secret Drop Alerts', 'tag' => 'h5'], ['color' => '#ffffff', 'font_size' => '16']),
-                                TF::widget('w_fub_news', 'ti_newsletter', [], ['bg_color' => '#18181b', 'border_color' => '#27272a']),
+                                TF::widget('w_fub_news', 'ti_newsletter', [], ['theme_preset' => 'noir']),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '28px'], ['background_type' => 'color', 'background_color' => '#09090b', 'color' => '#e4e4e7'], ['padding' => TF::pad('48', '16', '44', '16')]),
                     ],
@@ -161,7 +161,7 @@ class FooterTemplates
                             ]),
                             TF::col('col_ffp_3', 37, [
                                 TF::widget('w_ffp_h3', 'heading', ['text' => $isIt ? 'Ricevi Codici Sconto!' : 'Unlock Secret Coupons!', 'tag' => 'h5'], ['color' => '#ffffff', 'font_size' => '17']),
-                                TF::widget('w_ffp_news', 'ti_newsletter', [], ['bg_color' => '#3b0724', 'border_color' => '#d70f64']),
+                                TF::widget('w_ffp_news', 'ti_newsletter', [], ['theme_preset' => 'noir', 'accent_color' => '#d70f64', 'button_text_color' => '#ffffff', 'bg_color' => '#3b0724', 'border_color' => '#d70f64']),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '26px'], ['background_type' => 'color', 'background_color' => '#1f0b16', 'color' => '#fdf2f8'], ['padding' => TF::pad('48', '16', '42', '16')]),
                     ],

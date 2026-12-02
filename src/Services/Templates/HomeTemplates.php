@@ -101,7 +101,7 @@ class HomeTemplates
                         ], ['container' => 'boxed', 'gap' => '20px'], ['background_type' => 'color', 'background_color' => '#100b09'], ['padding' => TF::pad('40', '16', '40', '16')]),
                         TF::section('sec_at_feat', 'cols-1', [
                             TF::col('col_at_ft', 100, [
-                                TF::widget('w_at_ti', 'ti_featured_items', ['wrapper_title' => $isIt ? 'Selezione Signature' : 'Signature Selection'], ['bg_color' => '#180e0e', 'border_color' => '#cfa96c58', 'border_radius' => '16']),
+                                TF::widget('w_at_ti', 'ti_featured_items', ['wrapper_title' => $isIt ? 'Selezione Signature' : 'Signature Selection'], ['theme_preset' => 'atelier_gold']),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '20px'], ['background_type' => 'color', 'background_color' => '#100b09', 'color' => '#fcf2e4'], ['padding' => TF::pad('16', '16', '56', '16')]),
                     ],
@@ -129,7 +129,7 @@ class HomeTemplates
                         TF::section('sec_kn_srch', 'center-focus', [
                             TF::col('col_kn_sl', 20, []),
                             TF::col('col_kn_sc', 60, [
-                                TF::widget('w_kn_ls', 'ti_local_search', ['wrapper_title' => $isIt ? 'Inserisci il tuo CAP o indirizzo' : 'Check instant delivery coverage'], ['bg_color' => 'rgba(30,41,59,0.72)', 'border_color' => 'rgba(129,140,248,0.35)', 'border_radius' => '16']),
+                                TF::widget('w_kn_ls', 'ti_local_search', ['wrapper_title' => $isIt ? 'Inserisci il tuo CAP o indirizzo' : 'Check instant delivery coverage'], ['theme_preset' => 'noir', 'accent_color' => '#818cf8', 'button_text_color' => '#ffffff', 'bg_color' => 'rgba(30,41,59,0.72)', 'card_bg' => '#1e293b', 'border_color' => 'rgba(129,140,248,0.35)']),
                             ]),
                             TF::col('col_kn_sr', 20, []),
                         ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#0f172a', 'color' => '#f8fafc'], ['padding' => TF::pad('12', '16', '32', '16'), 'css_class' => 'vb-glass-card vb-tilt-card']),
@@ -140,7 +140,7 @@ class HomeTemplates
                         ], ['container' => 'boxed', 'gap' => '20px'], ['background_type' => 'color', 'background_color' => '#0f172a'], ['padding' => TF::pad('12', '16', '36', '16')]),
                         TF::section('sec_kn_feat', 'cols-1', [
                             TF::col('col_kn_ft', 100, [
-                                TF::widget('w_kn_ti', 'ti_featured_items', ['wrapper_title' => $isIt ? 'Piatti più Scelti' : 'Trending Menu Picks'], ['bg_color' => '#1e293b', 'border_color' => '#334155', 'border_radius' => '16']),
+                                TF::widget('w_kn_ti', 'ti_featured_items', ['wrapper_title' => $isIt ? 'Piatti più Scelti' : 'Trending Menu Picks'], ['theme_preset' => 'noir', 'accent_color' => '#818cf8', 'button_text_color' => '#ffffff', 'bg_color' => '#1e293b', 'border_color' => '#334155']),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '20px'], ['background_type' => 'color', 'background_color' => '#0f172a', 'color' => '#f8fafc'], ['padding' => TF::pad('12', '16', '52', '16')]),
                     ],
@@ -238,7 +238,7 @@ class HomeTemplates
                         TF::section('sec_dlv_srch', 'center-focus', [
                             TF::col('col_dlv_sl', 20, []),
                             TF::col('col_dlv_sc', 60, [
-                                TF::widget('w_dlv_search', 'ti_local_search', ['wrapper_title' => $isIt ? 'Inserisci il tuo indirizzo per iniziare' : 'Enter your postcode to start ordering'], ['bg_color' => '#ffffff', 'border_color' => '#99f6e4', 'border_radius' => '18']),
+                                TF::widget('w_dlv_search', 'ti_local_search', ['wrapper_title' => $isIt ? 'Inserisci il tuo indirizzo per iniziare' : 'Enter your postcode to start ordering'], ['theme_preset' => 'mint_fresh', 'bg_color' => '#ffffff']),
                             ]),
                             TF::col('col_dlv_sr', 20, []),
                         ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#f4fbfa'], ['padding' => TF::pad('12', '16', '28', '16')]),
@@ -314,7 +314,7 @@ class HomeTemplates
                         ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('24', '16', '24', '16')]),
                         TF::section('sec_glv_ti', 'cols-1', [
                             TF::col('col_glv_tf', 100, [
-                                TF::widget('w_glv_tf', 'ti_featured_items', ['wrapper_title' => $isIt ? 'I Preferiti di Oggi' : 'Today\'s Top Cravings']),
+                                TF::widget('w_glv_tf', 'ti_featured_items', ['wrapper_title' => $isIt ? 'I Preferiti di Oggi' : 'Today\'s Top Cravings'], ['theme_preset' => 'sunshine_pop']),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('16', '16', '48', '16')]),
                     ],
@@ -369,7 +369,7 @@ class HomeTemplates
                             TF::col('col_ub_l', 55, [
                                 TF::widget('w_ub_h', 'heading', ['kicker' => 'DIRECT DELIVERY • EXPRESS', 'text' => $isIt ? 'Ordina subito.\nZero attese.\nGusto puro.' : 'Crave it now.\nSkip the line.\nDelivered fast.', 'tag' => 'h1'], ['color' => '#ffffff', 'kicker_color' => '#06c167', 'font_family' => 'Plus Jakarta Sans', 'font_size' => '50', 'font_size_tablet' => '38', 'font_size_mobile' => '32', 'font_weight' => '800', 'line_height' => '1.08']),
                                 TF::widget('w_ub_t', 'text', ['html' => '<p>'.e($isIt ? 'Inserisci il tuo indirizzo per consegna prioritaria dalla nostra cucina direttamente a te.' : 'Enter your street address for priority dispatch straight from kitchen to table.').'</p>'], ['color' => '#cbd5e1', 'font_family' => 'Plus Jakarta Sans', 'font_size' => '17']),
-                                TF::widget('w_ub_ls', 'ti_local_search', [], ['bg_color' => '#ffffff', 'border_radius' => '14']),
+                                TF::widget('w_ub_ls', 'ti_local_search', [], ['theme_preset' => 'noir', 'bg_color' => '#141416']),
                             ], ['vertical_align' => 'center']),
                             TF::col('col_ub_r', 45, [
                                 TF::widget('w_ub_dc', 'dish_card', ['badge' => '🔥 #1 Ordered', 'title' => $isIt ? 'Chef Noir Smash Box' : 'Noir Signature Combo', 'price' => $isIt ? '€ 21,90' : '$22.50', 'description' => $isIt ? 'Selezione gourmet calda pronta in cucina in 12 minuti.' : 'Gourmet kitchen favorite freshly prepared in 12 minutes.', 'button_text' => $isIt ? 'Ordina Ora' : 'Order Now'], ['bg_color' => '#141416', 'text_color' => '#ffffff', 'badge_color' => '#06c167', 'border_color' => '#27272a', 'border_radius' => '20'], ['css_class' => 'vb-tilt-card vb-reveal']),
@@ -382,7 +382,7 @@ class HomeTemplates
                         ], ['container' => 'boxed', 'gap' => '12px'], [], ['padding' => TF::pad('24', '16', '12', '16')]),
                         TF::section('sec_ub_ti', 'cols-1', [
                             TF::col('col_ub_tf', 100, [
-                                TF::widget('w_ub_tf', 'ti_featured_items', ['wrapper_title' => $isIt ? 'Piatti Consigliati' : 'Handpicked for Tonight']),
+                                TF::widget('w_ub_tf', 'ti_featured_items', ['wrapper_title' => $isIt ? 'Piatti Consigliati' : 'Handpicked for Tonight'], ['theme_preset' => 'modern_light', 'accent_color' => '#06c167']),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '20px'], [], ['padding' => TF::pad('16', '16', '32', '16')]),
                         TF::section('sec_ub_app', 'cols-1', [
@@ -434,7 +434,7 @@ class HomeTemplates
                         TF::section('sec_fp_srch', 'center-focus', [
                             TF::col('col_fp_sl', 20, []),
                             TF::col('col_fp_sc', 60, [
-                                TF::widget('w_fp_ls', 'ti_local_search', ['wrapper_title' => $isIt ? 'Dove vuoi ricevere l\'ordine?' : 'Where should we deliver?'], ['bg_color' => '#ffffff', 'border_color' => '#fbcfe8', 'border_radius' => '16']),
+                                TF::widget('w_fp_ls', 'ti_local_search', ['wrapper_title' => $isIt ? 'Dove vuoi ricevere l\'ordine?' : 'Where should we deliver?'], ['theme_preset' => 'crimson_deals', 'accent_color' => '#d70f64', 'bg_color' => '#ffffff']),
                             ]),
                             TF::col('col_fp_sr', 20, []),
                         ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('28', '16', '20', '16'), 'css_id' => 'fp-search']),
@@ -491,7 +491,7 @@ class HomeTemplates
                         ], ['container' => 'boxed', 'gap' => '20px'], [], ['padding' => TF::pad('28', '16', '24', '16')]),
                         TF::section('sec_wl_ti', 'cols-1', [
                             TF::col('col_wl_tf', 100, [
-                                TF::widget('w_wl_tf', 'ti_featured_items', ['wrapper_title' => $isIt ? 'Selezione in Evidenza' : 'Featured Highlights']),
+                                TF::widget('w_wl_tf', 'ti_featured_items', ['wrapper_title' => $isIt ? 'Selezione in Evidenza' : 'Featured Highlights'], ['theme_preset' => 'nordic_cyan']),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('16', '16', '48', '16')]),
                     ],
@@ -520,7 +520,7 @@ class HomeTemplates
                         TF::section('sec_dd_srch', 'center-focus', [
                             TF::col('col_dd_sl', 20, []),
                             TF::col('col_dd_sc', 60, [
-                                TF::widget('w_dd_ls', 'ti_local_search', ['wrapper_title' => $isIt ? 'Verifica consegna nella tua via' : 'Check street delivery now'], ['bg_color' => '#fff5f5', 'border_color' => '#fecaca', 'border_radius' => '16']),
+                                TF::widget('w_dd_ls', 'ti_local_search', ['wrapper_title' => $isIt ? 'Verifica consegna nella tua via' : 'Check street delivery now'], ['theme_preset' => 'crimson_deals', 'accent_color' => '#ff3008', 'bg_color' => '#fff5f5']),
                             ]),
                             TF::col('col_dd_sr', 20, []),
                         ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('8', '16', '28', '16')]),
@@ -531,7 +531,7 @@ class HomeTemplates
                         ], ['container' => 'boxed', 'gap' => '20px'], [], ['padding' => TF::pad('12', '16', '32', '16')]),
                         TF::section('sec_dd_revs', 'cols-1', [
                             TF::col('col_dd_rv', 100, [
-                                TF::widget('w_dd_trv', 'ti_reviews', ['wrapper_title' => $isIt ? 'Recensioni Clienti Live' : 'Verified Diner Reviews']),
+                                TF::widget('w_dd_trv', 'ti_reviews', ['wrapper_title' => $isIt ? 'Recensioni Clienti Live' : 'Verified Diner Reviews'], ['theme_preset' => 'crimson_deals', 'accent_color' => '#ff3008']),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#fafafa'], ['padding' => TF::pad('28', '16', '48', '16')]),
                     ],
@@ -607,7 +607,7 @@ class HomeTemplates
                         ], ['container' => 'full', 'gap' => '0px'], [], ['padding' => TF::pad('0', '0', '0', '0')]),
                         TF::section('sec_pf_ti', 'cols-1', [
                             TF::col('col_pf_tf', 100, [
-                                TF::widget('w_pf_tf', 'ti_featured_items', ['wrapper_title' => $isIt ? 'Dal Forno & Dalla Piastra' : 'Fresh From The Oven & Grill'], ['bg_color' => '#1f1215', 'border_color' => '#4c1d24', 'border_radius' => '16']),
+                                TF::widget('w_pf_tf', 'ti_featured_items', ['wrapper_title' => $isIt ? 'Dal Forno & Dalla Piastra' : 'Fresh From The Oven & Grill'], ['theme_preset' => 'noir', 'accent_color' => '#fb7185', 'button_text_color' => '#ffffff', 'bg_color' => '#1f1215', 'card_bg' => '#281519', 'border_color' => '#4c1d24']),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '20px'], ['background_type' => 'color', 'background_color' => '#14080a', 'color' => '#fff1f2'], ['padding' => TF::pad('32', '16', '52', '16')]),
                     ],

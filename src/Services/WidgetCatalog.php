@@ -806,8 +806,36 @@ class WidgetCatalog
             'ti_local_search' => self::tiWidget('ti_local_search', $t('widgets.ti_local_search'), 'fa fa-search-location', 'local-search'),
             'ti_featured_items' => self::tiWidget('ti_featured_items', $t('widgets.ti_featured_items'), 'fa fa-fire', 'featured-items'),
             'ti_slider' => self::tiWidget('ti_slider', $t('widgets.ti_slider'), 'fa fa-images', 'slider', ['code' => 'home-slider'], [['key' => 'code', 'label' => $t('fields.slider_code'), 'type' => 'text']]),
-            'ti_category_list' => self::tiWidget('ti_category_list', $t('widgets.ti_category_list'), 'fa fa-th-list', 'category-list'),
-            'ti_menu_items' => self::tiWidget('ti_menu_items', $t('widgets.ti_menu_items'), 'fa fa-utensils', 'menu-item-list'),
+            'ti_category_list' => self::tiWidget('ti_category_list', $t('widgets.ti_category_list'), 'fa fa-th-list', 'category-list', [], [], [
+                'category_style' => 'pills',
+            ], [
+                ['key' => 'category_style', 'label' => $t('fields.ti_cat_style'), 'type' => 'select', 'options' => [
+                    'pills' => $t('fields.ti_cat_pills'),
+                    'chips' => $t('fields.ti_cat_chips'),
+                    'underline' => $t('fields.ti_cat_underline'),
+                ]],
+            ]),
+            'ti_menu_items' => self::tiWidget('ti_menu_items', $t('widgets.ti_menu_items'), 'fa fa-utensils', 'menu-item-list', [
+                'isGrouped' => true,
+                'showThumb' => false,
+                'hideMenuSearch' => false,
+                'hideUnavailableItems' => false,
+            ], [
+                ['key' => 'isGrouped', 'label' => $t('fields.ti_is_grouped'), 'type' => 'toggle'],
+                ['key' => 'showThumb', 'label' => $t('fields.ti_show_thumb'), 'type' => 'toggle'],
+                ['key' => 'hideMenuSearch', 'label' => $t('fields.ti_hide_search'), 'type' => 'toggle'],
+                ['key' => 'hideUnavailableItems', 'label' => $t('fields.ti_hide_unavail'), 'type' => 'toggle'],
+            ], [
+                'menu_columns' => '2',
+                'card_hover_lift' => true,
+            ], [
+                ['key' => 'menu_columns', 'label' => $t('fields.ti_menu_cols'), 'type' => 'select', 'options' => [
+                    '2' => $t('fields.ti_cols_default'),
+                    '1' => $t('fields.ti_cols_1'),
+                    '3' => $t('fields.ti_cols_3'),
+                ]],
+                ['key' => 'card_hover_lift', 'label' => $t('fields.ti_hover_lift'), 'type' => 'toggle'],
+            ]),
             'ti_cart_box' => self::tiWidget('ti_cart_box', $t('widgets.ti_cart_box'), 'fa fa-shopping-cart', 'cart-box'),
             'ti_fulfillment' => self::tiWidget('ti_fulfillment', $t('widgets.ti_fulfillment'), 'fa fa-motorcycle', 'fulfillment'),
             'ti_checkout' => self::tiWidget('ti_checkout', $t('widgets.ti_checkout'), 'fa fa-credit-card', 'checkout'),
@@ -819,8 +847,16 @@ class WidgetCatalog
         ];
     }
 
-    private static function tiWidget(string $type, string $name, string $icon, string $component, array $defaultProps = [], array $extraFields = []): array
-    {
+    private static function tiWidget(
+        string $type,
+        string $name,
+        string $icon,
+        string $component,
+        array $defaultProps = [],
+        array $extraFields = [],
+        array $extraStyleDefaults = [],
+        array $extraStyleFields = []
+    ): array {
         $t = fn (string $k): string => LangHelper::t($k);
 
         return [
@@ -830,18 +866,49 @@ class WidgetCatalog
             'icon' => $icon,
             'defaults' => [
                 'content' => array_merge(['component' => $component, 'wrapper_title' => ''], $defaultProps),
-                'style' => ['bg_color' => '', 'border_radius' => '12', 'border_color' => ''],
+                'style' => array_merge([
+                    'theme_preset' => '',
+                    'accent_color' => '',
+                    'button_text_color' => '',
+                    'bg_color' => '',
+                    'card_bg' => '',
+                    'text_color' => '',
+                    'muted_color' => '',
+                    'border_color' => '',
+                    'font_family' => '',
+                    'border_radius' => '14',
+                    'card_shadow' => 'none',
+                ], $extraStyleDefaults),
                 'advanced' => self::defaultAdvanced(),
             ],
             'fields' => [
                 'content' => array_merge([
                     ['key' => 'wrapper_title', 'label' => $t('fields.wrapper_title'), 'type' => 'text'],
                 ], $extraFields),
-                'style' => [
+                'style' => array_merge([
+                    ['key' => 'theme_preset', 'label' => $t('fields.ti_theme_preset'), 'type' => 'select', 'options' => [
+                        '' => $t('fields.ti_skin_inherit'),
+                        'modern_light' => $t('fields.ti_skin_modern_light'),
+                        'noir' => $t('fields.ti_skin_noir'),
+                        'atelier_gold' => $t('fields.ti_skin_atelier_gold'),
+                        'mint_fresh' => $t('fields.ti_skin_mint_fresh'),
+                        'sunshine_pop' => $t('fields.ti_skin_sunshine_pop'),
+                        'nordic_cyan' => $t('fields.ti_skin_nordic_cyan'),
+                        'crimson_deals' => $t('fields.ti_skin_crimson_deals'),
+                        'botanical_sage' => $t('fields.ti_skin_botanical_sage'),
+                    ]],
+                ], $extraStyleFields, [
+                    ['key' => 'accent_color', 'label' => $t('fields.accent_cta'), 'type' => 'color'],
+                    ['key' => 'button_text_color', 'label' => $t('fields.ti_btn_text_color'), 'type' => 'color'],
                     ['key' => 'bg_color', 'label' => $t('fields.container_bg'), 'type' => 'color'],
+                    ['key' => 'card_bg', 'label' => $t('fields.card_bg'), 'type' => 'color'],
+                    ['key' => 'text_color', 'label' => $t('fields.text_color'), 'type' => 'color'],
+                    ['key' => 'muted_color', 'label' => $t('fields.ti_muted_color'), 'type' => 'color'],
                     ['key' => 'border_color', 'label' => $t('fields.border_color'), 'type' => 'color'],
-                    ['key' => 'border_radius', 'label' => $t('fields.border_radius'), 'type' => 'number', 'min' => 0, 'max' => 48],
-                ],
+                    ['key' => 'font_family', 'label' => $t('fields.font'), 'type' => 'font'],
+                    ['key' => 'border_radius', 'label' => $t('fields.border_radius'), 'type' => 'number', 'min' => 0, 'max' => 36],
+                    ['key' => 'card_shadow', 'label' => $t('fields.shadow'), 'type' => 'shadow'],
+                ]),
             ],
         ];
     }

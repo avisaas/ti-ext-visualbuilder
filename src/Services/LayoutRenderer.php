@@ -114,11 +114,15 @@ class LayoutRenderer
     private function compilePayloadFontsLink(array $payload): string
     {
         $fontsMap = WidgetCatalog::googleFonts();
+        $presets = StyleCompiler::tiThemePresets();
         $used = [];
         foreach (($payload['sections'] ?? []) as $sec) {
             foreach (($sec['columns'] ?? []) as $col) {
                 foreach (($col['widgets'] ?? []) as $w) {
                     $f = (string) ($w['style']['font_family'] ?? '');
+                    if ($f === '' && !empty($w['style']['theme_preset'])) {
+                        $f = (string) ($presets[$w['style']['theme_preset']]['font'] ?? '');
+                    }
                     if ($f !== '' && $f !== 'System Default' && isset($fontsMap[$f])) {
                         $used[$f] = true;
                     }
@@ -805,21 +809,118 @@ class LayoutRenderer
         }
 
         $props = array_diff_key($c, ['component' => true, 'wrapper_title' => true]);
+        foreach (['isGrouped', 'showThumb', 'hideMenuSearch', 'hideUnavailableItems'] as $boolProp) {
+            if (array_key_exists($boolProp, $props)) {
+                $props[$boolProp] = filter_var($props[$boolProp], FILTER_VALIDATE_BOOLEAN);
+            }
+        }
+
         $title = trim((string) ($c['wrapper_title'] ?? ''));
 
-        $bg = HtmlSanitizer::sanitizeCssValue((string) ($s['bg_color'] ?? ''));
-        $bc = HtmlSanitizer::sanitizeCssValue((string) ($s['border_color'] ?? ''));
-        $r = isset($s['border_radius']) && $s['border_radius'] !== '' ? (int) $s['border_radius'] : 0;
+        $presets = StyleCompiler::tiThemePresets();
+        $skinKey = HtmlSanitizer::sanitizeId((string) ($s['theme_preset'] ?? ''));
+        $skin = ($skinKey !== '' && isset($presets[$skinKey])) ? $presets[$skinKey] : null;
 
-        $wrapStyle = '';
-        if ($bg) $wrapStyle .= "background:{$bg};";
-        if ($bc) $wrapStyle .= "border:1px solid {$bc};";
-        if ($r > 0) $wrapStyle .= "border-radius:{$r}px;";
-        if ($bg || $bc) $wrapStyle .= 'padding:16px;';
+        $bg = HtmlSanitizer::sanitizeCssValue((string) ($s['bg_color'] ?? '')) ?: ($skin['bg'] ?? '');
+        $cardBg = HtmlSanitizer::sanitizeCssValue((string) ($s['card_bg'] ?? '')) ?: ($skin['card_bg'] ?? '');
+        $textCol = HtmlSanitizer::sanitizeCssValue((string) ($s['text_color'] ?? '')) ?: ($skin['text'] ?? '');
+        $mutedCol = HtmlSanitizer::sanitizeCssValue((string) ($s['muted_color'] ?? '')) ?: ($skin['muted'] ?? '');
+        $bc = HtmlSanitizer::sanitizeCssValue((string) ($s['border_color'] ?? '')) ?: ($skin['border'] ?? '');
+        $accent = HtmlSanitizer::sanitizeCssValue((string) ($s['accent_color'] ?? '')) ?: ($skin['accent'] ?? '');
+        $btnText = HtmlSanitizer::sanitizeCssValue((string) ($s['button_text_color'] ?? '')) ?: ($skin['btn_text'] ?? '');
+        $chipBg = $skin['chip_bg'] ?? '';
+        $inputBg = $skin['input_bg'] ?? $cardBg;
 
+        $rawRadius = $s['border_radius'] ?? '';
+        $r = ($rawRadius !== '' && is_numeric($rawRadius)) ? max(0, (int) $rawRadius) : (int) ($skin['radius'] ?? 0);
+
+        $shadowPreset = (string) ($s['card_shadow'] ?? 'none');
+        $cardShadow = $shadowPreset !== 'none'
+            ? $this->styleCompiler->shadowCss($shadowPreset)
+            : ($skin['shadow'] ?? '');
+
+        $fontsMap = WidgetCatalog::googleFonts();
+        $fontName = (string) ($s['font_family'] ?? '');
+        if ($fontName === '' && $skin) {
+            $fontName = (string) ($skin['font'] ?? '');
+        }
+        $fontStack = ($fontName !== '' && isset($fontsMap[$fontName])) ? $fontsMap[$fontName] : '';
+
+        $hasCustomStyling = $skin !== null
+            || $bg !== '' || $cardBg !== '' || $textCol !== '' || $mutedCol !== ''
+            || $bc !== '' || $accent !== '' || $btnText !== '' || $fontStack !== '' || $cardShadow !== '';
+
+        $vars = [];
+        if ($bg !== '') {
+            $vars[] = "--ti-bg:{$bg}";
+            $vars[] = "background:{$bg}";
+        }
+        if ($cardBg !== '') {
+            $vars[] = "--ti-card-bg:{$cardBg}";
+        }
+        if ($textCol !== '') {
+            $vars[] = "--ti-text:{$textCol}";
+            $vars[] = "color:{$textCol}";
+        }
+        if ($mutedCol !== '') {
+            $vars[] = "--ti-muted:{$mutedCol}";
+        }
+        if ($bc !== '') {
+            $vars[] = "--ti-border:{$bc}";
+        }
+        if ($accent !== '') {
+            $vars[] = "--ti-accent:{$accent}";
+        }
+        if ($btnText !== '') {
+            $vars[] = "--ti-btn-text:{$btnText}";
+        }
+        if ($chipBg !== '') {
+            $vars[] = "--ti-chip-bg:{$chipBg}";
+        }
+        if ($inputBg !== '') {
+            $vars[] = "--ti-input-bg:{$inputBg}";
+        }
+        if ($r > 0) {
+            $vars[] = "--ti-radius:{$r}px";
+            $vars[] = "border-radius:{$r}px";
+        }
+        if ($cardShadow !== '') {
+            $vars[] = "--ti-card-shadow:{$cardShadow}";
+        }
+        if ($fontStack !== '') {
+            $vars[] = "--ti-font:{$fontStack}";
+            $vars[] = "font-family:{$fontStack}";
+        }
+        if ($bg !== '' || $bc !== '') {
+            if ($bc !== '') {
+                $vars[] = "border:1px solid {$bc}";
+            }
+            $vars[] = 'padding:18px';
+        }
+
+        $classes = ['vb-ti-widget'];
+        if ($hasCustomStyling) {
+            $classes[] = 'vb-ti-themed';
+        }
+        if ($skin !== null) {
+            $classes[] = 'vb-ti-skin-'.$skinKey;
+        }
+        $menuCols = (string) ($s['menu_columns'] ?? '2');
+        if (in_array($menuCols, ['1', '3'], true)) {
+            $classes[] = 'vb-ti-cols-'.$menuCols;
+        }
+        $catStyle = (string) ($s['category_style'] ?? 'pills');
+        if (in_array($catStyle, ['chips', 'underline'], true)) {
+            $classes[] = 'vb-ti-cats-'.$catStyle;
+        }
+        if (!array_key_exists('card_hover_lift', $s) || !empty($s['card_hover_lift'])) {
+            $classes[] = 'vb-ti-hover';
+        }
+
+        $wrapStyle = $vars !== [] ? implode(';', $vars).';' : '';
         $rendered = $this->themeBridge->renderTastyIgniterWidget($component, $props, $id);
 
-        return '<div class="vb-ti-widget" style="'.e($wrapStyle).'">'
+        return '<div class="'.e(implode(' ', $classes)).'" style="'.e($wrapStyle).'">'
             .($title !== '' ? '<h3 class="vb-ti-widget-title">'.e($title).'</h3>' : '')
             .$rendered
             .'</div>';

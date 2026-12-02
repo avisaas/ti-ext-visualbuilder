@@ -29,7 +29,7 @@ class ReservationTemplates
                         ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('28', '16', '20', '16')]),
                         TF::section('sec_rs_body', 'sidebar-right', [
                             TF::col('col_rs_form', 65, [
-                                TF::widget('w_rs_book', 'ti_booking', ['wrapper_title' => $isIt ? 'Dettagli della Prenotazione' : 'Reservation Details']),
+                                TF::widget('w_rs_book', 'ti_booking', ['wrapper_title' => $isIt ? 'Dettagli della Prenotazione' : 'Reservation Details'], ['theme_preset' => 'modern_light', 'accent_color' => '#059669']),
                             ]),
                             TF::col('col_rs_side', 35, [
                                 TF::widget('w_rs_info', 'info_box', ['title' => $isIt ? 'Orari Sala & Gruppi' : 'Dining Hours & Groups', 'items' => $isIt ? "Pranzo: 12:00 - 15:00\nCena: 19:00 - 23:30\nPer tavolate oltre 8 persone chiamaci direttamente." : "Lunch: 12:00 - 15:00\nDinner: 19:00 - 23:30\nFor parties over 8 guests, please call us directly."]),
@@ -84,7 +84,7 @@ class ReservationTemplates
                         TF::section('sec_rac_cal', 'center-focus', [
                             TF::col('col_rac_cl', 15, []),
                             TF::col('col_rac_cc', 70, [
-                                TF::widget('w_rac_bk', 'ti_booking', ['wrapper_title' => $isIt ? 'Conferma il tuo Tavolo' : 'Reserve Your Table'], ['bg_color' => '#ffffff', 'border_color' => '#e6c387', 'border_radius' => '20']),
+                                TF::widget('w_rac_bk', 'ti_booking', ['wrapper_title' => $isIt ? 'Conferma il tuo Tavolo' : 'Reserve Your Table'], ['theme_preset' => 'atelier_gold']),
                             ]),
                             TF::col('col_rac_cr', 15, []),
                         ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#100b09'], ['padding' => TF::pad('12', '16', '48', '16'), 'css_id' => 'booking-cal']),
@@ -102,7 +102,7 @@ class ReservationTemplates
                             TF::col('col_rwi_s3', 33.333, [TF::widget('w_rwi_h3', 'html', ['html' => TF::stepCardHtml('03', $isIt ? 'Conferma Istantanea' : 'Instant Email SMS', $isIt ? 'Ricevi subito la conferma e le indicazioni.' : 'Instant confirmation + directions on your phone.', '#ffffff', '#0f172a', '#e0f2fe', '#0284c7')])]),
                         ], ['container' => 'boxed', 'gap' => '18px'], ['background_type' => 'color', 'background_color' => '#f0f9ff'], ['padding' => TF::pad('28', '16', '20', '16')]),
                         TF::section('sec_rwi_main', 'sidebar-right', [
-                            TF::col('col_rwi_b', 62, [TF::widget('w_rwi_bk', 'ti_booking', ['wrapper_title' => $isIt ? 'Prenota Subito' : 'Instant Reservation'])]),
+                            TF::col('col_rwi_b', 62, [TF::widget('w_rwi_bk', 'ti_booking', ['wrapper_title' => $isIt ? 'Prenota Subito' : 'Instant Reservation'], ['theme_preset' => 'nordic_cyan'])]),
                             TF::col('col_rwi_m', 38, [
                                 TF::widget('w_rwi_inf', 'info_box', []),
                                 TF::widget('w_rwi_map', 'map', [], ['height' => '260']),
@@ -130,11 +130,11 @@ class ReservationTemplates
                         ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#1c100b'], ['padding' => TF::pad('28', '16', '24', '16')]),
                         TF::section('sec_rrp_book', 'center-focus', [
                             TF::col('col_rrp_bl', 15, []),
-                            TF::col('col_rrp_bc', 70, [TF::widget('w_rrp_bk', 'ti_booking', ['wrapper_title' => $isIt ? 'Prenota Terrazza / Sala' : 'Book Terrace or Dining Room'], ['bg_color' => '#ffffff', 'border_radius' => '18'])]),
+                            TF::col('col_rrp_bc', 70, [TF::widget('w_rrp_bk', 'ti_booking', ['wrapper_title' => $isIt ? 'Prenota Terrazza / Sala' : 'Book Terrace or Dining Room'], ['theme_preset' => 'sunshine_pop', 'accent_color' => '#ea580c'])]),
                             TF::col('col_rrp_br', 15, []),
                         ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#fff7ed'], ['padding' => TF::pad('28', '16', '32', '16'), 'css_id' => 'rooftop-form']),
                         TF::section('sec_rrp_rev', 'cols-1', [
-                            TF::col('col_rrp_rv', 100, [TF::widget('w_rrp_ti', 'ti_reviews', ['wrapper_title' => $isIt ? 'Chi è già stato da noi' : 'Guest Reviews'])]),
+                            TF::col('col_rrp_rv', 100, [TF::widget('w_rrp_ti', 'ti_reviews', ['wrapper_title' => $isIt ? 'Chi è già stato da noi' : 'Guest Reviews'], ['theme_preset' => 'sunshine_pop', 'accent_color' => '#ea580c'])]),
                         ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('24', '16', '48', '16')]),
                     ],
                 ],
@@ -156,7 +156,7 @@ class ReservationTemplates
                         ], ['container' => 'boxed', 'gap' => '20px'], [], ['padding' => TF::pad('28', '16', '20', '16')]),
                         TF::section('sec_rgv_bk', 'center-focus', [
                             TF::col('col_rgv_bl', 15, []),
-                            TF::col('col_rgv_bc', 70, [TF::widget('w_rgv_bk', 'ti_booking', ['wrapper_title' => $isIt ? 'Richiedi & Prenota Data' : 'Select Date & Party Size'])]),
+                            TF::col('col_rgv_bc', 70, [TF::widget('w_rgv_bk', 'ti_booking', ['wrapper_title' => $isIt ? 'Richiedi & Prenota Data' : 'Select Date & Party Size'], ['theme_preset' => 'botanical_sage'])]),
                             TF::col('col_rgv_br', 15, []),
                         ], ['container' => 'boxed', 'gap' => '16px'], [], ['padding' => TF::pad('16', '16', '48', '16')]),
                     ],

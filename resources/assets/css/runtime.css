@@ -531,6 +531,192 @@
   margin: 0 0 14px;
   font-size: 1.35rem;
   font-weight: 700;
+  color: var(--ti-text, inherit);
+}
+
+.vb-ti-nav-wrap .nav-link,
+.vb-ti-nav-wrap a {
+  color: inherit;
+}
+
+/* Deep Theme Engine for TastyIgniter Live Widgets */
+.vb-ti-widget.vb-ti-themed {
+  --bs-primary: var(--ti-accent, var(--vb-primary, #ff4900));
+  --bs-link-color: var(--ti-accent, var(--vb-primary, #ff4900));
+  --bs-body-color: var(--ti-text, inherit);
+  --bs-card-bg: var(--ti-card-bg, #ffffff);
+  --bs-card-color: var(--ti-text, inherit);
+  --bs-border-color: var(--ti-border, #e2e8f0);
+}
+
+.vb-ti-widget.vb-ti-skin-noir,
+.vb-ti-widget.vb-ti-skin-atelier_gold {
+  color-scheme: dark;
+}
+
+.vb-ti-widget.vb-ti-themed :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .menu-name, .card-title, .fw-bold, label, strong, .text-dark, .link-dark, .text-reset) {
+  color: var(--ti-text, inherit) !important;
+}
+
+.vb-ti-widget.vb-ti-themed :is(.text-muted, .menu-desc, .small.text-muted, .breadcrumb-item, .text-secondary) {
+  color: var(--ti-muted, #64748b) !important;
+}
+
+.vb-ti-widget.vb-ti-themed :is(.card, .bg-white, #cart-box, .module-box, .panel-local, .list-group-item, .menu-items > div > div[id^="menu"], #menu-search .input-group, #menu-search .input-group > div, #menu-search .btn, #local-search-form .input-group, #local-search-form .btn:not(.btn-primary), .accordion-item, .accordion-button) {
+  background-color: var(--ti-card-bg, #ffffff) !important;
+  color: var(--ti-text, inherit) !important;
+  border-color: var(--ti-border, #e2e8f0) !important;
+  border-radius: var(--ti-radius, 14px) !important;
+}
+
+.vb-ti-widget.vb-ti-themed :is(.card, #cart-box, .menu-items > div > div[id^="menu"]) {
+  box-shadow: var(--ti-card-shadow, 0 2px 8px rgba(15, 23, 42, 0.05)) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.vb-ti-widget.vb-ti-themed.vb-ti-hover :is(.menu-items > div > div[id^="menu"]:hover, #featured-menu-box .card:hover, #featured-locations-box .card:hover) {
+  transform: translateY(-2px);
+  border-color: var(--ti-accent, var(--vb-primary, #ff4900)) !important;
+}
+
+.vb-ti-widget.vb-ti-themed :is(.bg-light, .ingredients > span) {
+  background-color: var(--ti-chip-bg, rgba(148, 163, 184, 0.14)) !important;
+  color: var(--ti-text, inherit) !important;
+  border: 1px solid var(--ti-border, transparent);
+}
+
+.vb-ti-widget.vb-ti-themed :is(.form-control, .form-select, input[type="text"], input[type="search"], input[type="email"], input[type="tel"], textarea, select) {
+  background-color: var(--ti-input-bg, var(--ti-card-bg, #ffffff)) !important;
+  color: var(--ti-text, inherit) !important;
+  border-color: var(--ti-border, #cbd5e1) !important;
+  border-radius: calc(var(--ti-radius, 14px) * 0.75) !important;
+}
+
+.vb-ti-widget.vb-ti-themed .form-control::placeholder {
+  color: var(--ti-muted, #64748b) !important;
+  opacity: 0.78;
+}
+
+.vb-ti-widget.vb-ti-themed :is(.btn-primary, .checkout-btn, #local-search-form .btn-primary, [data-control="booking"] .btn-primary) {
+  background-color: var(--ti-accent, var(--vb-primary, #ff4900)) !important;
+  border-color: var(--ti-accent, var(--vb-primary, #ff4900)) !important;
+  color: var(--ti-btn-text, #ffffff) !important;
+  border-radius: calc(var(--ti-radius, 14px) * 0.8) !important;
+  font-weight: 700;
+}
+
+.vb-ti-widget.vb-ti-themed :is(.link-primary, .text-primary, a.text-primary, a[data-bs-toggle="collapse"]) {
+  color: var(--ti-accent, var(--vb-primary, #ff4900)) !important;
+}
+
+.vb-ti-widget.vb-ti-themed [data-control="menu-item"] .btn-outline-secondary,
+.vb-ti-widget.vb-ti-themed .menu-items .btn-outline-secondary {
+  border-color: var(--ti-border, #cbd5e1) !important;
+  color: var(--ti-accent, var(--vb-primary, #ff4900)) !important;
+  background-color: var(--ti-chip-bg, transparent) !important;
+  border-radius: 999px !important;
+  min-width: 32px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vb-ti-widget.vb-ti-themed .menu-items > div > div[id^="menu"]:hover .btn-outline-secondary {
+  background-color: var(--ti-accent, var(--vb-primary, #ff4900)) !important;
+  border-color: var(--ti-accent, var(--vb-primary, #ff4900)) !important;
+  color: var(--ti-btn-text, #ffffff) !important;
+}
+
+.vb-ti-widget.vb-ti-themed #navbar-categories {
+  gap: 8px;
+}
+
+.vb-ti-widget.vb-ti-themed #navbar-categories .nav-link {
+  background-color: var(--ti-card-bg, #ffffff);
+  color: var(--ti-text, #0f172a);
+  border: 1px solid var(--ti-border, #e2e8f0);
+  border-radius: 999px !important;
+  padding: 7px 16px !important;
+  font-weight: 600;
+  transition: all 0.16s ease;
+}
+
+.vb-ti-widget.vb-ti-themed #navbar-categories .nav-link.active,
+.vb-ti-widget.vb-ti-themed #navbar-categories .nav-link:hover {
+  background-color: var(--ti-accent, var(--vb-primary, #ff4900)) !important;
+  border-color: var(--ti-accent, var(--vb-primary, #ff4900)) !important;
+  color: var(--ti-btn-text, #ffffff) !important;
+}
+
+.vb-ti-widget.vb-ti-cats-chips #navbar-categories .nav-link {
+  border-radius: 10px !important;
+}
+
+.vb-ti-widget.vb-ti-cats-underline #navbar-categories .nav-link {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 8px 4px !important;
+  margin-right: 14px;
+}
+
+.vb-ti-widget.vb-ti-cats-underline #navbar-categories .nav-link.active,
+.vb-ti-widget.vb-ti-cats-underline #navbar-categories .nav-link:hover {
+  background: transparent !important;
+  color: var(--ti-accent, var(--vb-primary, #ff4900)) !important;
+  border-bottom-color: var(--ti-accent, var(--vb-primary, #ff4900)) !important;
+}
+
+.vb-ti-widget.vb-ti-cols-1 .menu-items > div[class*="col-"] {
+  width: 100% !important;
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+}
+
+@media (min-width: 992px) {
+  .vb-ti-widget.vb-ti-cols-3 .menu-items > div[class*="col-"] {
+    width: 33.3333% !important;
+    flex: 0 0 33.3333% !important;
+    max-width: 33.3333% !important;
+  }
+}
+
+.vb-ti-widget.vb-ti-themed [data-control="booking"] .timeslots .btn {
+  background-color: var(--ti-card-bg, #ffffff);
+  color: var(--ti-text, inherit);
+  border-color: var(--ti-border, #e2e8f0);
+}
+
+.vb-ti-widget.vb-ti-themed .subscribe-group .btn {
+  background-color: var(--ti-accent, var(--vb-primary, #ff4900)) !important;
+  border-color: var(--ti-accent, var(--vb-primary, #ff4900)) !important;
+  color: var(--ti-btn-text, #ffffff) !important;
+}
+
+@media (max-width: 767px) {
+  .vb-ti-widget .panel-local {
+    display: flex !important;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .vb-ti-widget #navbar-categories {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .vb-ti-widget #navbar-categories::-webkit-scrollbar {
+    display: none;
+  }
+  .vb-ti-widget #local-search-form .input-group {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .vb-ti-widget #local-search-form .btn-primary {
+    width: 100%;
+    margin-left: 0 !important;
+  }
 }
 
 .vb-widget-notice {

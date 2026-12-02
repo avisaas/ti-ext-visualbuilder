@@ -297,7 +297,7 @@ class Extension extends BaseExtension
 
                 $headInject = '';
                 if ($hasVbMarkup || $globalHead !== '' || $isEditor) {
-                    $runtimeCssUrl = url('rossinipaolo/visualbuilder/assets/runtime.css?v=1.2.0');
+                    $runtimeCssUrl = url('rossinipaolo/visualbuilder/assets/runtime.css?v=1.2.3');
                     $headInject .= '<link rel="stylesheet" href="'.e($runtimeCssUrl).'">'."\n";
                 }
                 if ($globalHead !== '') {
@@ -305,7 +305,7 @@ class Extension extends BaseExtension
                 }
 
                 if ($isEditor) {
-                    $overlayCssUrl = url('rossinipaolo/visualbuilder/assets/editor-overlay.css?v=1.2.0');
+                    $overlayCssUrl = url('rossinipaolo/visualbuilder/assets/editor-overlay.css?v=1.2.3');
                     $headInject .= '<link rel="stylesheet" href="'.e($overlayCssUrl).'">'."\n";
                 }
 
@@ -315,7 +315,7 @@ class Extension extends BaseExtension
 
                 $bodyInject = '';
                 if ($hasVbMarkup || $isEditor) {
-                    $runtimeJsUrl = url('rossinipaolo/visualbuilder/assets/runtime.js?v=1.2.0');
+                    $runtimeJsUrl = url('rossinipaolo/visualbuilder/assets/runtime.js?v=1.2.3');
                     $bodyInject .= '<script>window.__VB_RUNTIME_I18N='.json_encode(['copied' => LangHelper::t('runtime.copied')]).';</script>'."\n";
                     $bodyInject .= '<script src="'.e($runtimeJsUrl).'" defer></script>'."\n";
                 }
@@ -326,7 +326,7 @@ class Extension extends BaseExtension
                         'targetCode' => $editorCode ?: 'home',
                         'i18n' => LangHelper::array('studio.js'),
                     ];
-                    $overlayJsUrl = url('rossinipaolo/visualbuilder/assets/editor-overlay.js?v=1.2.0');
+                    $overlayJsUrl = url('rossinipaolo/visualbuilder/assets/editor-overlay.js?v=1.2.3');
                     $bodyInject .= '<script>window.__VB_EDITOR_CTX='.json_encode($ctx, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE).';</script>'."\n";
                     $bodyInject .= '<script src="'.e($overlayJsUrl).'" defer></script>'."\n";
                 } elseif ($this->isAuthorizedAdmin() && !request()->ajax()) {

@@ -73,11 +73,11 @@ class CartLocationsTemplates
                         ], ['container' => 'boxed', 'gap' => '12px'], ['background_type' => 'color', 'background_color' => '#f4fbfa'], ['padding' => TF::pad('20', '16', '12', '16')]),
                         TF::section('sec_cd_main', 'sidebar-right', [
                             TF::col('col_cd_left', 62, [
-                                TF::widget('w_cd_lh', 'ti_local_header', []),
-                                TF::widget('w_cd_ff', 'ti_fulfillment', ['wrapper_title' => $isIt ? 'Consegna o Ritiro' : 'Delivery or Pickup']),
+                                TF::widget('w_cd_lh', 'ti_local_header', [], ['theme_preset' => 'mint_fresh', 'bg_color' => '#ffffff']),
+                                TF::widget('w_cd_ff', 'ti_fulfillment', ['wrapper_title' => $isIt ? 'Consegna o Ritiro' : 'Delivery or Pickup'], ['theme_preset' => 'mint_fresh']),
                             ]),
                             TF::col('col_cd_right', 38, [
-                                TF::widget('w_cd_cb', 'ti_cart_box', ['wrapper_title' => $isIt ? 'Riepilogo Carrello' : 'Bag Summary'], ['bg_color' => '#f8fafc', 'border_color' => '#99f6e4', 'border_radius' => '18']),
+                                TF::widget('w_cd_cb', 'ti_cart_box', ['wrapper_title' => $isIt ? 'Riepilogo Carrello' : 'Bag Summary'], ['theme_preset' => 'mint_fresh']),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '24px'], [], ['padding' => TF::pad('24', '16', '28', '16')]),
                         TF::section('sec_cd_addons', 'cols-3', [
@@ -106,8 +106,8 @@ class CartLocationsTemplates
                         TF::section('sec_cub_chk', 'center-focus', [
                             TF::col('col_cub_l', 15, []),
                             TF::col('col_cub_c', 70, [
-                                TF::widget('w_cub_lh', 'ti_local_header', []),
-                                TF::widget('w_cub_co', 'ti_checkout', ['wrapper_title' => $isIt ? 'Completa il tuo Ordine' : 'Complete Your Order'], ['bg_color' => '#ffffff', 'border_color' => '#d1fae5', 'border_radius' => '18']),
+                                TF::widget('w_cub_lh', 'ti_local_header', [], ['theme_preset' => 'modern_light', 'accent_color' => '#06c167']),
+                                TF::widget('w_cub_co', 'ti_checkout', ['wrapper_title' => $isIt ? 'Completa il tuo Ordine' : 'Complete Your Order'], ['theme_preset' => 'modern_light', 'accent_color' => '#06c167']),
                             ]),
                             TF::col('col_cub_r', 15, []),
                         ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#f9fafb'], ['padding' => TF::pad('12', '16', '44', '16')]),
@@ -122,7 +122,7 @@ class CartLocationsTemplates
                         TF::section('sec_lwm_hero', 'cols-1', [
                             TF::col('col_lwm_h', 100, [
                                 TF::widget('w_lwm_hd', 'heading', ['kicker' => $isIt ? 'Copertura Quartieri' : 'Neighborhood Delivery', 'text' => $isIt ? 'Trova la Cucina più vicina a te' : 'Find your closest kitchen hub', 'tag' => 'h1'], ['align' => 'center', 'color' => '#ffffff', 'kicker_color' => '#bae6fd', 'font_size' => '40', 'font_size_tablet' => '32', 'font_size_mobile' => '26']),
-                                TF::widget('w_lwm_srch', 'ti_local_search', [], ['bg_color' => '#ffffff', 'border_radius' => '16']),
+                                TF::widget('w_lwm_srch', 'ti_local_search', [], ['theme_preset' => 'nordic_cyan', 'bg_color' => '#ffffff']),
                             ]),
                         ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#009de0'], ['padding' => TF::pad('36', '16', '28', '16')]),
                         TF::section('sec_lwm_pills', 'cols-1', [
@@ -131,7 +131,7 @@ class CartLocationsTemplates
                             ]),
                         ], ['container' => 'boxed', 'gap' => '12px'], ['background_type' => 'color', 'background_color' => '#f0f9ff'], ['padding' => TF::pad('16', '16', '12', '16')]),
                         TF::section('sec_lwm_list', 'sidebar-right', [
-                            TF::col('col_lwm_l1', 58, [TF::widget('w_lwm_ll', 'ti_location_list', [])]),
+                            TF::col('col_lwm_l1', 58, [TF::widget('w_lwm_ll', 'ti_location_list', [], ['theme_preset' => 'nordic_cyan'])]),
                             TF::col('col_lwm_l2', 42, [
                                 TF::widget('w_lwm_map', 'map', [], ['height' => '340']),
                                 TF::widget('w_lwm_inf', 'info_box', []),
@@ -166,7 +166,7 @@ class CartLocationsTemplates
                             ]),
                         ], ['container' => 'boxed', 'gap' => '16px'], ['background_type' => 'color', 'background_color' => '#100b09'], ['padding' => TF::pad('28', '16', '24', '16')]),
                         TF::section('sec_ldf_body', 'sidebar-right', [
-                            TF::col('col_ldf_ll', 58, [TF::widget('w_ldf_ti', 'ti_location_list', [], ['bg_color' => '#ffffff', 'border_radius' => '16'])]),
+                            TF::col('col_ldf_ll', 58, [TF::widget('w_ldf_ti', 'ti_location_list', [], ['theme_preset' => 'atelier_gold'])]),
                             TF::col('col_ldf_mp', 42, [TF::widget('w_ldf_map', 'map', [], ['height' => '400'])]),
                         ], ['container' => 'boxed', 'gap' => '24px'], ['background_type' => 'color', 'background_color' => '#100b09'], ['padding' => TF::pad('12', '16', '52', '16')]),
                     ],
